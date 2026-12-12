@@ -2,6 +2,7 @@
 
 Databases 2 group project, University American College Skopje (SCSIT), academic year 2026/2027.
 Technology: **Microsoft SQL Server** with **SQL Server Management Studio (SSMS)**.
+Status, remaining tasks and who does what: see [ROADMAP.md](ROADMAP.md).
 Course areas covered: Parallel Database Systems, Advanced Database Design and Data Modelling, Modern Data Storage and Processing Architectures (columnstore).
 
 ## What the project does
@@ -35,7 +36,15 @@ Design A at `MAXDOP 1` is the "traditional DBMS" reference. The project also cov
 ## How to run (about 30-40 minutes in total)
 
 Requirements: SQL Server 2016 SP1 or newer (Express, Developer or higher) and SSMS. Around 3 GB of free disk space.
-Open each script in SSMS, check that the connection is your local instance, and press **F5**.
+
+**One click (recommended):** double-click `run_all.cmd` in the repo root. It finds the local SQL Server instance
+(Windows login), runs the steps listed in `tools/run_config.txt` in order and writes everything they print into
+`results/` (one `.txt` per script, result grids as CSV in `results/csv/`), the actual execution plans of script 06
+into `plans/`, and the two-session isolation demo of script 07 (automated with two connections) into
+`results/07b_isolation_demo.txt`. Progress is in `results/run_status.txt`. To force an instance, write its name
+(for example `.\SQLEXPRESS`) into `tools/server.txt`.
+
+**By hand in SSMS:** open each script, check that the connection is your local instance, and press **F5**.
 Run every script **in one go** unless the script says otherwise.
 
 | Step | Script | What it does | Time |
@@ -79,6 +88,8 @@ do not enable "Include Actual Execution Plan" while running script 04, and do no
 
 ```
 sql/          T-SQL scripts, run in numeric order
+tools/        run_benchmark.ps1 (runner used by run_all.cmd) and run_config.txt
+results/      output of every script, benchmark CSVs, test environment
 plans/        saved execution plans (.sqlplan) from script 06
 screenshots/  screenshots used in the report and slides
 docs/         final report (.docx) and presentation (.pptx)

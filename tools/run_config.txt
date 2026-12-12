@@ -1,0 +1,14 @@
+# Steps run by run_all.cmd, in order.  Flags: stop = abort the run if this
+# script has errors, csv = also save every result grid as CSV in results\csv,
+# plans = save actual execution plans (.sqlplan) into plans\
+00_check_environment.sql csv
+01_create_database.sql stop
+02_generate_data.sql stop
+03_load_variants.sql stop csv
+04_benchmark_run.sql stop
+05_benchmark_results.sql csv
+06_execution_plans.sql plans
+07_consistency_transactions.sql
+ISOLATION_DEMO
+08_security_recovery.sql
+09_recovery_drill.sql

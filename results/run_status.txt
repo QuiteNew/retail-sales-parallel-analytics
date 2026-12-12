@@ -1,0 +1,3 @@
+2026-12-12 15:45:47  === new run ===
+2026-12-12 15:46:07  cannot connect to (localdb)\MSSQLLocalDB : Exception calling "Open" with "0" argument(s): "A network-related or instance-specific error occurred while establishing a connection to SQL Server. The server was not found or was not accessible. Verify that the instance name is correct and that SQL Server is configured to allow remote connections. (provider: SQL Network Interfaces, error: 52 - Unable to locate a Local Database Runtime installation. Verify that SQL Server Express is properly installed and that the Local Database Runtime feature is enabled.)"
+2026-12-12 15:46:07  NO SQL SERVER REACHABLE - stopping.

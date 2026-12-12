@@ -1,0 +1,7 @@
+CPU            : AMD Ryzen 7 9700X 8-Core Processor
+Cores/Threads  : 8 cores / 16 logical processors
+RAM            : 31.1 GB
+OS             : Microsoft Windows 11 Pro 10.0.26300
+Disk           : Samsung SSD 990 EVO Plus 1TB (SSD, NVMe)
+Power plan     : Power Scheme GUID: 381b4222-f694-41f0-9685-ff5bb260df2e  (Balanced)
+SQL service    : none found
