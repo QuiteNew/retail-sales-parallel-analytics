@@ -4,7 +4,7 @@ Project: **Parallel Query Processing and Data Partitioning for Large-Scale Retai
 Deadline: **Sunday 13 December 2026, night.** Presentation: 7 minutes (5 talk + 2 Q&A), every member presents.
 
 This file says what is finished, what is left, who does what, and where every missing number comes from.
-Anyone on the team can pick up a task from here,.
+Anyone on the team can pick up a task from here.
 
 ## 1. Status
 
@@ -12,10 +12,10 @@ Anyone on the team can pick up a task from here,.
 |---|---|---|
 | T-SQL scripts 00-09 (schema, data, 3 designs, benchmark, plans, transactions, security, recovery) | done, run with 0 errors on 12 Dec 2026 | `sql/` |
 | One-click runner (runs everything, saves output) | done | `run_all.cmd`, `tools/` |
-| Report (course template, 12 pages) | text and all measured numbers done; **screenshots, names, IDs missing** (yellow `[...]`) | `docs/Databases 2 Project Report.docx` |
-| Slides (11 slides, speaker notes, 3 presenters) | done with real numbers; **plan screenshot on slide 6 and names missing** | online deck (owner shares it), export to `docs/` |
+| Report (course template, 12 pages) | done; **check the student IDs** (two members are listed as 6227) | `docs/Databases 2 Project Report.docx` |
+| Slides (11 slides, speaker notes, 3 presenters) | done, PowerPoint in `docs/` | `docs/Databases 2 Presentation.pptx` |
 | Benchmark results | done (SQL Server 2025 Standard Developer, Ryzen 7 9700X) | `results/`, `plans/` |
-| Screenshots | **missing** | `screenshots/` |
+| Figures from the run (plans, isolation, masking, backup) | done, in report section 3.3 and slide 6 | `screenshots/` |
 
 ## 2. Tasks in order
 
@@ -31,7 +31,9 @@ All numbers must come from **one machine**, the desktop with the Ryzen 7 9700X (
 - [ ] Open `results/DONE.txt`: `errors: 0` is the goal. If not, the failing script's file in `results/` shows the error after `!! ERROR`.
 - [ ] Commit `results/` and `plans/` ("Add benchmark results and execution plans").
 
-### Phase 2: Screenshots (30 minutes)
+### Phase 2: Screenshots: DONE as figures drawn from the saved plans and results
+Optional: take real SSMS screenshots of the same plans and paste them into the report in place of Figures 4 to 9.
+
 Open the `.sqlplan` files with SSMS (File > Open) to get the graphical plan; press F4 on an operator for its properties.
 Save as PNG in `screenshots/` with the names below.
 
@@ -69,7 +71,7 @@ Then: update the table of contents (right-click > Update Field), check the total
 - [x] Slides 8-11: real numbers filled in (same values as the report).
 - [ ] Slide 6: replace the dashed box with `s2_partition_elimination.png` or the Q5 plan.
 - [ ] Cover and footers: real names.
-- [ ] Download as PowerPoint and save it to `docs/` (the course asks for PowerPoint).
+- [x] PowerPoint saved as `docs/Databases 2 Presentation.pptx` (edit this file for last changes).
 
 ### Phase 5: Rehearse (1 hour)
 5 minutes total, then 2 minutes of questions. Speaker notes on each slide say what to say and how long.
