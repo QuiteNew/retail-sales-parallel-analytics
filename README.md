@@ -76,8 +76,18 @@ do not enable "Include Actual Execution Plan" while running script 04, and do no
   10 GB per database (SQL Server 2025 raised the database limit to 50 GB).
   With 5 million rows the database uses roughly 1-1.5 GB, so it fits.
 
+## Measured results (12 Dec 2026)
+
+SQL Server 2025 Standard Developer Edition, AMD Ryzen 7 9700X (8 cores / 16 threads), 31 GB RAM, NVMe SSD. Full output in `results/`.
+
+* Design A, mean of 7 queries: 1,098 ms at MAXDOP 1, 389 ms at MAXDOP 4 (speed-up 2.82; per query 2.55 to 3.82).
+* Partitioning: Q5 reads 1 of 4 partitions, logical reads 42,862 -> 10,800; Q6 155 -> 16 ms serially.
+* Columnstore: 69.6 MB vs 329.6 MB (4.7x smaller), 8 to 38 times faster than the serial baseline;
+  stops scaling at 2 workers because Standard edition limits batch mode to 2 threads.
+
 ## Troubleshooting
 
+* *Runner says "cannot connect" to every server*: SQL Server is not installed (SSMS is only the client) or its service is stopped.
 * *Not enough disk space / error 1105*: lower `@Rows` in `02_generate_data.sql` (for example 2000000) and re-run from script 01.
 * *Script 02 is slow*: use 2,000,000 rows; the conclusions stay the same.
 * *"Data already generated" error*: by design; re-run `01_create_database.sql` to reset everything.

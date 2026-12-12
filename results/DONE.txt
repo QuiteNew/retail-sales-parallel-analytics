@@ -1,1 +1,4 @@
-FAILED: no SQL Server instance reachable
+server: localhost
+errors: 0
+aborted: False
+finished: 2026-12-12 16:08:41

@@ -1,0 +1,35 @@
+# Output of sql\09_recovery_drill.sql  (server localhost, run 2026-12-12 16:08)
+
+===== batch 1 : 09_recovery_drill.sql   (OPTIONAL - run only AFTER 08 Part B succeeded)
+-- Changed database context to 'RetailSalesDW'.
+-- The backup set on file 1 is valid.
+
+Step                                 | Rows
+-------------------------------------+-------
+1. January 2025 rows BEFORE accident | 106355
+(1 rows)
+
+Step                                | Rows
+------------------------------------+-----
+2. January 2025 rows AFTER accident | 0
+(1 rows)
+-- Changed database context to 'master'.
+-- 20 percent processed.
+-- 40 percent processed.
+-- 60 percent processed.
+-- 80 percent processed.
+-- 100 percent processed.
+-- Processed 44616 pages for database 'RetailSalesDW', file 'RetailSalesDW' on file 1.
+-- Processed 12848 pages for database 'RetailSalesDW', file 'FG_Sales_2022' on file 1.
+-- Processed 12872 pages for database 'RetailSalesDW', file 'FG_Sales_2023' on file 1.
+-- Processed 12880 pages for database 'RetailSalesDW', file 'FG_Sales_2024' on file 1.
+-- Processed 12880 pages for database 'RetailSalesDW', file 'FG_Sales_2025' on file 1.
+-- Processed 40 pages for database 'RetailSalesDW', file 'FG_Sales_Future' on file 1.
+-- Processed 2 pages for database 'RetailSalesDW', file 'RetailSalesDW_log' on file 1.
+-- RESTORE DATABASE successfully processed 96138 pages in 0.518 seconds (1449.950 MB/sec).
+
+Step                               | Rows
+-----------------------------------+-------
+4. January 2025 rows AFTER restore | 106355
+(1 rows)
+===== batch 1 finished in 1154 ms

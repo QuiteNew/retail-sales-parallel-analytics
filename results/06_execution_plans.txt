@@ -1,0 +1,305 @@
+# Output of sql\06_execution_plans.sql  (server localhost, run 2026-12-12 16:08)
+
+===== batch 1 : 06_execution_plans.sql
+-- Changed database context to 'RetailSalesDW'.
+===== batch 1 finished in 0 ms
+
+===== batch 2 : SET STATISTICS IO ON;
+===== batch 2 finished in 0 ms
+
+===== batch 3 : SELECT p.Category, s.Region, SUM(f.SalesAmount) AS Revenue
+-- SQL Server parse and compile time: 
+   CPU time = 0 ms, elapsed time = 3 ms.
+
+Category          | Region  | Revenue
+------------------+---------+------------
+Electronics       | Central | 90760204.88
+Electronics       | North   | 90654601.10
+Electronics       | West    | 90467677.34
+Electronics       | South   | 90021127.16
+Electronics       | East    | 89846087.85
+Sports & Outdoors | South   | 21667340.49
+Sports & Outdoors | North   | 21622940.65
+Sports & Outdoors | East    | 21568885.94
+Sports & Outdoors | West    | 21543536.41
+Sports & Outdoors | Central | 21438970.53
+Home & Garden     | North   | 17502531.56
+Home & Garden     | West    | 17438694.13
+Home & Garden     | East    | 17412572.58
+Home & Garden     | Central | 17372686.29
+Home & Garden     | South   | 17301055.29
+Clothing          | West    | 12106210.96
+Clothing          | Central | 12075680.00
+Clothing          | North   | 12056047.84
+Clothing          | East    | 12037216.01
+Clothing          | South   | 12029197.51
+Toys & Games      | East    | 8137680.49
+Toys & Games      | Central | 8107608.97
+Toys & Games      | West    | 8107470.33
+Toys & Games      | South   | 8107143.06
+Toys & Games      | North   | 8078454.55
+Beauty            | South   | 7157493.26
+Beauty            | Central | 7132041.60
+Beauty            | North   | 7116834.95
+Beauty            | East    | 7115981.14
+Beauty            | West    | 7093880.17
+Books & Media     | West    | 4076824.83
+Books & Media     | East    | 4075961.36
+Books & Media     | South   | 4055063.44
+Books & Media     | North   | 4042431.60
+Books & Media     | Central | 4023494.73
+Grocery           | Central | 1362198.68
+Grocery           | South   | 1361901.07
+Grocery           | North   | 1360562.55
+Grocery           | East    | 1357441.96
+Grocery           | West    | 1355735.33
+(40 rows)
+-- Table 'Worktable'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+-- Table 'Workfile'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+-- Table 'FactSales_Baseline'. Scan count 1, logical reads 42188, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+-- Table 'DimProduct'. Scan count 1, logical reads 32, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+-- Table 'DimStore'. Scan count 1, logical reads 3, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+   [actual execution plan saved: plans\06_block1_plan1.sqlplan]
+-- 
+ SQL Server Execution Times:
+   CPU time = 1703 ms,  elapsed time = 1724 ms.
+===== batch 3 finished in 1731 ms
+
+===== batch 4 : SELECT p.Category, s.Region, SUM(f.SalesAmount) AS Revenue
+-- SQL Server parse and compile time: 
+   CPU time = 0 ms, elapsed time = 5 ms.
+
+Category          | Region  | Revenue
+------------------+---------+------------
+Electronics       | Central | 90760204.88
+Electronics       | North   | 90654601.10
+Electronics       | West    | 90467677.34
+Electronics       | South   | 90021127.16
+Electronics       | East    | 89846087.85
+Sports & Outdoors | South   | 21667340.49
+Sports & Outdoors | North   | 21622940.65
+Sports & Outdoors | East    | 21568885.94
+Sports & Outdoors | West    | 21543536.41
+Sports & Outdoors | Central | 21438970.53
+Home & Garden     | North   | 17502531.56
+Home & Garden     | West    | 17438694.13
+Home & Garden     | East    | 17412572.58
+Home & Garden     | Central | 17372686.29
+Home & Garden     | South   | 17301055.29
+Clothing          | West    | 12106210.96
+Clothing          | Central | 12075680.00
+Clothing          | North   | 12056047.84
+Clothing          | East    | 12037216.01
+Clothing          | South   | 12029197.51
+Toys & Games      | East    | 8137680.49
+Toys & Games      | Central | 8107608.97
+Toys & Games      | West    | 8107470.33
+Toys & Games      | South   | 8107143.06
+Toys & Games      | North   | 8078454.55
+Beauty            | South   | 7157493.26
+Beauty            | Central | 7132041.60
+Beauty            | North   | 7116834.95
+Beauty            | East    | 7115981.14
+Beauty            | West    | 7093880.17
+Books & Media     | West    | 4076824.83
+Books & Media     | East    | 4075961.36
+Books & Media     | South   | 4055063.44
+Books & Media     | North   | 4042431.60
+Books & Media     | Central | 4023494.73
+Grocery           | Central | 1362198.68
+Grocery           | South   | 1361901.07
+Grocery           | North   | 1360562.55
+Grocery           | East    | 1357441.96
+Grocery           | West    | 1355735.33
+(40 rows)
+-- Table 'DimProduct'. Scan count 5, logical reads 91, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+-- Table 'DimStore'. Scan count 1, logical reads 3, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+-- Table 'Workfile'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+-- Table 'Worktable'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+-- Table 'FactSales_Baseline'. Scan count 5, logical reads 42862, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+-- Table 'Worktable'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+   [actual execution plan saved: plans\06_block2_plan1.sqlplan]
+-- 
+ SQL Server Execution Times:
+   CPU time = 2188 ms,  elapsed time = 594 ms.
+===== batch 4 finished in 604 ms
+
+===== batch 5 : SELECT TOP (20) f.CustomerKey, SUM(f.SalesAmount) AS Spend
+-- SQL Server parse and compile time: 
+   CPU time = 0 ms, elapsed time = 3 ms.
+
+CustomerKey | Spend
+------------+---------
+19110       | 12084.98
+84693       | 11838.55
+4642        | 11671.81
+75490       | 10746.85
+44547       | 10554.92
+79495       | 10327.72
+23867       | 9818.00
+96514       | 9588.78
+13727       | 9576.67
+4558        | 9558.20
+87229       | 9553.10
+30852       | 9437.61
+28577       | 9326.78
+87069       | 9287.92
+72492       | 9247.55
+10410       | 9077.00
+79355       | 9001.55
+56924       | 8805.27
+38992       | 8740.48
+60320       | 8729.44
+(20 rows)
+-- Table 'FactSales_Baseline'. Scan count 5, logical reads 42862, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+-- Table 'Worktable'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+-- Table 'Workfile'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+   [actual execution plan saved: plans\06_block3_plan1.sqlplan]
+-- 
+ SQL Server Execution Times:
+   CPU time = 404 ms,  elapsed time = 120 ms.
+
+CustomerKey | Spend
+------------+---------
+19110       | 12084.98
+84693       | 11838.55
+4642        | 11671.81
+75490       | 10746.85
+44547       | 10554.92
+79495       | 10327.72
+23867       | 9818.00
+96514       | 9588.78
+13727       | 9576.67
+4558        | 9558.20
+87229       | 9553.10
+30852       | 9437.61
+28577       | 9326.78
+87069       | 9287.92
+72492       | 9247.55
+10410       | 9077.00
+79355       | 9001.55
+56924       | 8805.27
+38992       | 8740.48
+60320       | 8729.44
+(20 rows)
+-- Table 'FactSales_Partitioned'. Scan count 5, logical reads 10800, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+-- Table 'Worktable'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+-- Table 'Workfile'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+   [actual execution plan saved: plans\06_block3_plan2.sqlplan]
+-- 
+ SQL Server Execution Times:
+   CPU time = 312 ms,  elapsed time = 87 ms.
+===== batch 5 finished in 212 ms
+
+===== batch 6 : SELECT p.Category, s.Region, SUM(f.SalesAmount) AS Revenue
+-- SQL Server parse and compile time: 
+   CPU time = 8 ms, elapsed time = 8 ms.
+
+Category          | Region  | Revenue
+------------------+---------+------------
+Electronics       | Central | 90760204.88
+Electronics       | North   | 90654601.10
+Electronics       | West    | 90467677.34
+Electronics       | South   | 90021127.16
+Electronics       | East    | 89846087.85
+Sports & Outdoors | South   | 21667340.49
+Sports & Outdoors | North   | 21622940.65
+Sports & Outdoors | East    | 21568885.94
+Sports & Outdoors | West    | 21543536.41
+Sports & Outdoors | Central | 21438970.53
+Home & Garden     | North   | 17502531.56
+Home & Garden     | West    | 17438694.13
+Home & Garden     | East    | 17412572.58
+Home & Garden     | Central | 17372686.29
+Home & Garden     | South   | 17301055.29
+Clothing          | West    | 12106210.96
+Clothing          | Central | 12075680.00
+Clothing          | North   | 12056047.84
+Clothing          | East    | 12037216.01
+Clothing          | South   | 12029197.51
+Toys & Games      | East    | 8137680.49
+Toys & Games      | Central | 8107608.97
+Toys & Games      | West    | 8107470.33
+Toys & Games      | South   | 8107143.06
+Toys & Games      | North   | 8078454.55
+Beauty            | South   | 7157493.26
+Beauty            | Central | 7132041.60
+Beauty            | North   | 7116834.95
+Beauty            | East    | 7115981.14
+Beauty            | West    | 7093880.17
+Books & Media     | West    | 4076824.83
+Books & Media     | East    | 4075961.36
+Books & Media     | South   | 4055063.44
+Books & Media     | North   | 4042431.60
+Books & Media     | Central | 4023494.73
+Grocery           | Central | 1362198.68
+Grocery           | South   | 1361901.07
+Grocery           | North   | 1360562.55
+Grocery           | East    | 1357441.96
+Grocery           | West    | 1355735.33
+(40 rows)
+-- Table 'DimStore'. Scan count 1, logical reads 3, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+-- Table 'FactSales_Columnstore'. Scan count 2, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 2608, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+-- Table 'FactSales_Columnstore'. Segment reads 8, segment skipped 0.
+-- Table 'DimProduct'. Scan count 3, logical reads 91, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+-- Table 'Worktable'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+-- Table 'Worktable'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+   [actual execution plan saved: plans\06_block4_plan1.sqlplan]
+-- 
+ SQL Server Execution Times:
+   CPU time = 77 ms,  elapsed time = 57 ms.
+===== batch 6 finished in 66 ms
+
+===== batch 7 : SET STATISTICS IO OFF;
+-- SQL Server parse and compile time: 
+   CPU time = 0 ms, elapsed time = 0 ms.
+-- 
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+===== batch 7 finished in 0 ms
+
+===== batch 8 : SELECT $PARTITION.pf_SalesByYear(DateKey) AS PartitionNo,
+
+PartitionNo | MinDateKey | MaxDateKey | Rows
+------------+------------+------------+--------
+1           | 20220101   | 20221231   | 1250000
+2           | 20230101   | 20231231   | 1250000
+3           | 20240101   | 20241231   | 1250000
+4           | 20250101   | 20251231   | 1250000
+(4 rows)
+   [actual execution plan saved: plans\06_block5_plan1.sqlplan]
+===== batch 8 finished in 141 ms
+
+===== batch 9 : Shows plans in cache that contain a parallelism operator.            */
+
+execution_count | total_cpu_ms | total_elapsed_ms | query_start
+----------------+--------------+------------------+---------------------------------------------------------------------------------
+1               | 619          | 138              | 
+
+/* ---- Block 5: which partition does each row live in? ---------------- */...
+1               | 74           | 57               | 
+
+/* ---- Block 4: columnstore, batch mode ------------------------------- */...
+1               | 297          | 87               | 
+
+/* ---- Block 3: partition elimination (one year of four) -------------- */...
+1               | 409          | 120              | 
+
+/* ---- Block 3: partition elimination (one year of four) -------------- */...
+1               | 2224         | 593              | 
+
+/* ---- Block 2: same query, parallel (MAXDOP 4) ----------------------- */...
+1               | 1704         | 1724             | 
+
+/* ---- Block 1: baseline, forced serial (MAXDOP 1) -------------------- */...
+1               | 0            | 0                | /* =====================================================================
+   0...
+63              | 2            | 2                | /* =====================================================================
+   0...
+252             | 10           | 10               | /* =====================================================================
+   0...
+189             | 5            | 5                | /* =====================================================================
+   0...
+(10 rows)
+   [actual execution plan saved: plans\06_block6_plan1.sqlplan]
+===== batch 9 finished in 15 ms

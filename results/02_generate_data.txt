@@ -1,0 +1,19 @@
+# Output of sql\02_generate_data.sql  (server localhost, run 2026-12-12 16:05)
+
+===== batch 1 : 02_generate_data.sql
+-- Changed database context to 'RetailSalesDW'.
+-- Generated year 2022 (1250000 rows)
+-- Generated year 2023 (1250000 rows)
+-- Generated year 2024 (1250000 rows)
+-- Generated year 2025 (1250000 rows)
+
+FactRows | FirstDateKey | LastDateKey | TotalRevenue | AvgSale
+---------+--------------+-------------+--------------+-----------
+5000000  | 20220101     | 20251231    | 810149468.59 | 162.029893
+(1 rows)
+
+DimDate | DimProduct | DimStore | DimCustomer
+--------+------------+----------+------------
+1461    | 2000       | 50       | 100000
+(1 rows)
+===== batch 1 finished in 10720 ms

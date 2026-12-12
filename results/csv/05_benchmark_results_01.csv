@@ -1,0 +1,22 @@
+Setup,QueryName,ms_dop1,ms_dop2,ms_dop4
+A: Baseline rowstore,Q1 Full-scan KPI totals,742,386,194
+A: Baseline rowstore,Q2 Monthly revenue trend (join DimDate),637,428,222
+A: Baseline rowstore,Q3 Revenue by category and region (2 joins),1852,1259,647
+A: Baseline rowstore,Q4 Top 20 products by profit,666,364,199
+A: Baseline rowstore,Q5 Top 20 customers in 2024 (one year = 1 of 4 partitions),294,185,107
+A: Baseline rowstore,Q6 June 2025 drill-down by category (one month),155,82,47
+A: Baseline rowstore,Q7 Star join: quarter x category x region x segment (4 joins),3342,3342,1309
+B: Partitioned rowstore,Q1 Full-scan KPI totals,744,374,197
+B: Partitioned rowstore,Q2 Monthly revenue trend (join DimDate),461,458,457
+B: Partitioned rowstore,Q3 Revenue by category and region (2 joins),1933,1211,633
+B: Partitioned rowstore,Q4 Top 20 products by profit,680,387,203
+B: Partitioned rowstore,Q5 Top 20 customers in 2024 (one year = 1 of 4 partitions),177,121,64
+B: Partitioned rowstore,Q6 June 2025 drill-down by category (one month),16,18,15
+B: Partitioned rowstore,Q7 Star join: quarter x category x region x segment (4 joins),3341,3387,1550
+C: Partitioned columnstore,Q1 Full-scan KPI totals,30,30,29
+C: Partitioned columnstore,Q2 Monthly revenue trend (join DimDate),48,48,47
+C: Partitioned columnstore,Q3 Revenue by category and region (2 joins),85,49,48
+C: Partitioned columnstore,Q4 Top 20 products by profit,63,63,62
+C: Partitioned columnstore,Q5 Top 20 customers in 2024 (one year = 1 of 4 partitions),37,36,37
+C: Partitioned columnstore,Q6 June 2025 drill-down by category (one month),9,9,8
+C: Partitioned columnstore,Q7 Star join: quarter x category x region x segment (4 joins),175,99,100

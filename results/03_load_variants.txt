@@ -1,0 +1,41 @@
+# Output of sql\03_load_variants.sql  (server localhost, run 2026-12-12 16:05)
+
+===== batch 1 : 03_load_variants.sql
+-- Warning: The join order has been enforced because a local join hint is used.
+-- Changed database context to 'RetailSalesDW'.
+-- Loaded year 2022 into both variants
+-- Loaded year 2023 into both variants
+-- Loaded year 2024 into both variants
+-- Loaded year 2025 into both variants
+
+Design         | TotalRows | TotalRevenue | TotalUnits
+---------------+-----------+--------------+-----------
+A: Baseline    | 5000000   | 810149468.59 | 9536773
+B: Partitioned | 5000000   | 810149468.59 | 9536773
+C: Columnstore | 5000000   | 810149468.59 | 9536773
+(3 rows)
+
+PartitionNo | FileGroup       | UpperBoundExclusive | Rows
+------------+-----------------+---------------------+--------
+1           | FG_Sales_2022   | 20230101            | 1250000
+2           | FG_Sales_2023   | 20240101            | 1250000
+3           | FG_Sales_2024   | 20250101            | 1250000
+4           | FG_Sales_2025   | 20260101            | 1250000
+5           | FG_Sales_Future | NULL                | 0
+(5 rows)
+
+TableName             | UsedMB
+----------------------+-------
+FactSales_Baseline    | 329.6
+FactSales_Columnstore | 69.6
+FactSales_Partitioned | 329.9
+(3 rows)
+
+PartitionNo | RowGroupState | RowGroups | TotalRows
+------------+---------------+-----------+----------
+1           | COMPRESSED    | 2         | 1250000
+2           | COMPRESSED    | 2         | 1250000
+3           | COMPRESSED    | 2         | 1250000
+4           | COMPRESSED    | 2         | 1250000
+(4 rows)
+===== batch 1 finished in 20185 ms

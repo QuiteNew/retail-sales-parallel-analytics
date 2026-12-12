@@ -1,0 +1,73 @@
+# Output of sql\04_benchmark_run.sql  (server localhost, run 2026-12-12 16:06)
+
+===== batch 1 : 04_benchmark_run.sql
+-- Changed database context to 'RetailSalesDW'.
+-- A: Baseline rowstore | MAXDOP 1 | Q1 done
+-- A: Baseline rowstore | MAXDOP 1 | Q2 done
+-- A: Baseline rowstore | MAXDOP 1 | Q3 done
+-- A: Baseline rowstore | MAXDOP 1 | Q4 done
+-- A: Baseline rowstore | MAXDOP 1 | Q5 done
+-- A: Baseline rowstore | MAXDOP 1 | Q6 done
+-- A: Baseline rowstore | MAXDOP 1 | Q7 done
+-- A: Baseline rowstore | MAXDOP 2 | Q1 done
+-- A: Baseline rowstore | MAXDOP 2 | Q2 done
+-- A: Baseline rowstore | MAXDOP 2 | Q3 done
+-- A: Baseline rowstore | MAXDOP 2 | Q4 done
+-- A: Baseline rowstore | MAXDOP 2 | Q5 done
+-- A: Baseline rowstore | MAXDOP 2 | Q6 done
+-- A: Baseline rowstore | MAXDOP 2 | Q7 done
+-- A: Baseline rowstore | MAXDOP 4 | Q1 done
+-- A: Baseline rowstore | MAXDOP 4 | Q2 done
+-- A: Baseline rowstore | MAXDOP 4 | Q3 done
+-- A: Baseline rowstore | MAXDOP 4 | Q4 done
+-- A: Baseline rowstore | MAXDOP 4 | Q5 done
+-- A: Baseline rowstore | MAXDOP 4 | Q6 done
+-- A: Baseline rowstore | MAXDOP 4 | Q7 done
+-- B: Partitioned rowstore | MAXDOP 1 | Q1 done
+-- B: Partitioned rowstore | MAXDOP 1 | Q2 done
+-- B: Partitioned rowstore | MAXDOP 1 | Q3 done
+-- B: Partitioned rowstore | MAXDOP 1 | Q4 done
+-- B: Partitioned rowstore | MAXDOP 1 | Q5 done
+-- B: Partitioned rowstore | MAXDOP 1 | Q6 done
+-- B: Partitioned rowstore | MAXDOP 1 | Q7 done
+-- B: Partitioned rowstore | MAXDOP 2 | Q1 done
+-- B: Partitioned rowstore | MAXDOP 2 | Q2 done
+-- B: Partitioned rowstore | MAXDOP 2 | Q3 done
+-- B: Partitioned rowstore | MAXDOP 2 | Q4 done
+-- B: Partitioned rowstore | MAXDOP 2 | Q5 done
+-- B: Partitioned rowstore | MAXDOP 2 | Q6 done
+-- B: Partitioned rowstore | MAXDOP 2 | Q7 done
+-- B: Partitioned rowstore | MAXDOP 4 | Q1 done
+-- B: Partitioned rowstore | MAXDOP 4 | Q2 done
+-- B: Partitioned rowstore | MAXDOP 4 | Q3 done
+-- B: Partitioned rowstore | MAXDOP 4 | Q4 done
+-- B: Partitioned rowstore | MAXDOP 4 | Q5 done
+-- B: Partitioned rowstore | MAXDOP 4 | Q6 done
+-- B: Partitioned rowstore | MAXDOP 4 | Q7 done
+-- C: Partitioned columnstore | MAXDOP 1 | Q1 done
+-- C: Partitioned columnstore | MAXDOP 1 | Q2 done
+-- C: Partitioned columnstore | MAXDOP 1 | Q3 done
+-- C: Partitioned columnstore | MAXDOP 1 | Q4 done
+-- C: Partitioned columnstore | MAXDOP 1 | Q5 done
+-- C: Partitioned columnstore | MAXDOP 1 | Q6 done
+-- C: Partitioned columnstore | MAXDOP 1 | Q7 done
+-- C: Partitioned columnstore | MAXDOP 2 | Q1 done
+-- C: Partitioned columnstore | MAXDOP 2 | Q2 done
+-- C: Partitioned columnstore | MAXDOP 2 | Q3 done
+-- C: Partitioned columnstore | MAXDOP 2 | Q4 done
+-- C: Partitioned columnstore | MAXDOP 2 | Q5 done
+-- C: Partitioned columnstore | MAXDOP 2 | Q6 done
+-- C: Partitioned columnstore | MAXDOP 2 | Q7 done
+-- C: Partitioned columnstore | MAXDOP 4 | Q1 done
+-- C: Partitioned columnstore | MAXDOP 4 | Q2 done
+-- C: Partitioned columnstore | MAXDOP 4 | Q3 done
+-- C: Partitioned columnstore | MAXDOP 4 | Q4 done
+-- C: Partitioned columnstore | MAXDOP 4 | Q5 done
+-- C: Partitioned columnstore | MAXDOP 4 | Q6 done
+-- C: Partitioned columnstore | MAXDOP 4 | Q7 done
+
+TimedMeasurementsStored
+-----------------------
+189
+(1 rows)
+===== batch 1 finished in 137490 ms

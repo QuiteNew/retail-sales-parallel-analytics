@@ -1,3 +1,96 @@
-2026-12-12 15:45:47  === new run ===
-2026-12-12 15:46:07  cannot connect to (localdb)\MSSQLLocalDB : Exception calling "Open" with "0" argument(s): "A network-related or instance-specific error occurred while establishing a connection to SQL Server. The server was not found or was not accessible. Verify that the instance name is correct and that SQL Server is configured to allow remote connections. (provider: SQL Network Interfaces, error: 52 - Unable to locate a Local Database Runtime installation. Verify that SQL Server Express is properly installed and that the Local Database Runtime feature is enabled.)"
-2026-12-12 15:46:07  NO SQL SERVER REACHABLE - stopping.
+2026-12-12 16:05:36  === new run ===
+2026-12-12 16:05:37  connected to localhost : Standard Developer Edition (64-bit) | 17.0.1000.7
+2026-12-12 16:05:37  start 00_check_environment.sql
+2026-12-12 16:05:37  00_check_environment.sql : 1 batches, 0 errors, 0.1 s
+2026-12-12 16:05:37  start 01_create_database.sql
+2026-12-12 16:05:38  01_create_database.sql : 10 batches, 0 errors, 0.3 s
+2026-12-12 16:05:38  start 02_generate_data.sql
+2026-12-12 16:05:40     Generated year 2022 (1250000 rows)
+2026-12-12 16:05:43     Generated year 2023 (1250000 rows)
+2026-12-12 16:05:46     Generated year 2024 (1250000 rows)
+2026-12-12 16:05:48     Generated year 2025 (1250000 rows)
+2026-12-12 16:05:48  02_generate_data.sql : 1 batches, 0 errors, 10.7 s
+2026-12-12 16:05:48  start 03_load_variants.sql
+2026-12-12 16:05:51     Loaded year 2022 into both variants
+2026-12-12 16:05:53     Loaded year 2023 into both variants
+2026-12-12 16:05:56     Loaded year 2024 into both variants
+2026-12-12 16:05:59     Loaded year 2025 into both variants
+2026-12-12 16:06:09  03_load_variants.sql : 1 batches, 0 errors, 20.2 s
+2026-12-12 16:06:09  start 04_benchmark_run.sql
+2026-12-12 16:06:12     A: Baseline rowstore | MAXDOP 1 | Q1 done
+2026-12-12 16:06:14     A: Baseline rowstore | MAXDOP 1 | Q2 done
+2026-12-12 16:06:22     A: Baseline rowstore | MAXDOP 1 | Q3 done
+2026-12-12 16:06:24     A: Baseline rowstore | MAXDOP 1 | Q4 done
+2026-12-12 16:06:25     A: Baseline rowstore | MAXDOP 1 | Q5 done
+2026-12-12 16:06:26     A: Baseline rowstore | MAXDOP 1 | Q6 done
+2026-12-12 16:06:39     A: Baseline rowstore | MAXDOP 1 | Q7 done
+2026-12-12 16:06:41     A: Baseline rowstore | MAXDOP 2 | Q1 done
+2026-12-12 16:06:43     A: Baseline rowstore | MAXDOP 2 | Q2 done
+2026-12-12 16:06:48     A: Baseline rowstore | MAXDOP 2 | Q3 done
+2026-12-12 16:06:49     A: Baseline rowstore | MAXDOP 2 | Q4 done
+2026-12-12 16:06:50     A: Baseline rowstore | MAXDOP 2 | Q5 done
+2026-12-12 16:06:50     A: Baseline rowstore | MAXDOP 2 | Q6 done
+2026-12-12 16:07:04     A: Baseline rowstore | MAXDOP 2 | Q7 done
+2026-12-12 16:07:05     A: Baseline rowstore | MAXDOP 4 | Q1 done
+2026-12-12 16:07:05     A: Baseline rowstore | MAXDOP 4 | Q2 done
+2026-12-12 16:07:08     A: Baseline rowstore | MAXDOP 4 | Q3 done
+2026-12-12 16:07:09     A: Baseline rowstore | MAXDOP 4 | Q4 done
+2026-12-12 16:07:09     A: Baseline rowstore | MAXDOP 4 | Q5 done
+2026-12-12 16:07:09     A: Baseline rowstore | MAXDOP 4 | Q6 done
+2026-12-12 16:07:15     A: Baseline rowstore | MAXDOP 4 | Q7 done
+2026-12-12 16:07:18     B: Partitioned rowstore | MAXDOP 1 | Q1 done
+2026-12-12 16:07:20     B: Partitioned rowstore | MAXDOP 1 | Q2 done
+2026-12-12 16:07:27     B: Partitioned rowstore | MAXDOP 1 | Q3 done
+2026-12-12 16:07:30     B: Partitioned rowstore | MAXDOP 1 | Q4 done
+2026-12-12 16:07:31     B: Partitioned rowstore | MAXDOP 1 | Q5 done
+2026-12-12 16:07:31     B: Partitioned rowstore | MAXDOP 1 | Q6 done
+2026-12-12 16:07:44     B: Partitioned rowstore | MAXDOP 1 | Q7 done
+2026-12-12 16:07:46     B: Partitioned rowstore | MAXDOP 2 | Q1 done
+2026-12-12 16:07:48     B: Partitioned rowstore | MAXDOP 2 | Q2 done
+2026-12-12 16:07:53     B: Partitioned rowstore | MAXDOP 2 | Q3 done
+2026-12-12 16:07:54     B: Partitioned rowstore | MAXDOP 2 | Q4 done
+2026-12-12 16:07:55     B: Partitioned rowstore | MAXDOP 2 | Q5 done
+2026-12-12 16:07:55     B: Partitioned rowstore | MAXDOP 2 | Q6 done
+2026-12-12 16:08:08     B: Partitioned rowstore | MAXDOP 2 | Q7 done
+2026-12-12 16:08:09     B: Partitioned rowstore | MAXDOP 4 | Q1 done
+2026-12-12 16:08:11     B: Partitioned rowstore | MAXDOP 4 | Q2 done
+2026-12-12 16:08:13     B: Partitioned rowstore | MAXDOP 4 | Q3 done
+2026-12-12 16:08:14     B: Partitioned rowstore | MAXDOP 4 | Q4 done
+2026-12-12 16:08:15     B: Partitioned rowstore | MAXDOP 4 | Q5 done
+2026-12-12 16:08:15     B: Partitioned rowstore | MAXDOP 4 | Q6 done
+2026-12-12 16:08:21     B: Partitioned rowstore | MAXDOP 4 | Q7 done
+2026-12-12 16:08:21     C: Partitioned columnstore | MAXDOP 1 | Q1 done
+2026-12-12 16:08:21     C: Partitioned columnstore | MAXDOP 1 | Q2 done
+2026-12-12 16:08:22     C: Partitioned columnstore | MAXDOP 1 | Q3 done
+2026-12-12 16:08:22     C: Partitioned columnstore | MAXDOP 1 | Q4 done
+2026-12-12 16:08:22     C: Partitioned columnstore | MAXDOP 1 | Q5 done
+2026-12-12 16:08:22     C: Partitioned columnstore | MAXDOP 1 | Q6 done
+2026-12-12 16:08:23     C: Partitioned columnstore | MAXDOP 1 | Q7 done
+2026-12-12 16:08:23     C: Partitioned columnstore | MAXDOP 2 | Q1 done
+2026-12-12 16:08:23     C: Partitioned columnstore | MAXDOP 2 | Q2 done
+2026-12-12 16:08:24     C: Partitioned columnstore | MAXDOP 2 | Q3 done
+2026-12-12 16:08:24     C: Partitioned columnstore | MAXDOP 2 | Q4 done
+2026-12-12 16:08:24     C: Partitioned columnstore | MAXDOP 2 | Q5 done
+2026-12-12 16:08:24     C: Partitioned columnstore | MAXDOP 2 | Q6 done
+2026-12-12 16:08:24     C: Partitioned columnstore | MAXDOP 2 | Q7 done
+2026-12-12 16:08:25     C: Partitioned columnstore | MAXDOP 4 | Q1 done
+2026-12-12 16:08:25     C: Partitioned columnstore | MAXDOP 4 | Q2 done
+2026-12-12 16:08:25     C: Partitioned columnstore | MAXDOP 4 | Q3 done
+2026-12-12 16:08:25     C: Partitioned columnstore | MAXDOP 4 | Q4 done
+2026-12-12 16:08:26     C: Partitioned columnstore | MAXDOP 4 | Q5 done
+2026-12-12 16:08:26     C: Partitioned columnstore | MAXDOP 4 | Q6 done
+2026-12-12 16:08:26     C: Partitioned columnstore | MAXDOP 4 | Q7 done
+2026-12-12 16:08:26  04_benchmark_run.sql : 1 batches, 0 errors, 137.5 s
+2026-12-12 16:08:26  start 05_benchmark_results.sql
+2026-12-12 16:08:26  05_benchmark_results.sql : 1 batches, 0 errors, 0.3 s
+2026-12-12 16:08:26  start 06_execution_plans.sql
+2026-12-12 16:08:29  06_execution_plans.sql : 9 batches, 0 errors, 2.8 s
+2026-12-12 16:08:29  start 07_consistency_transactions.sql
+2026-12-12 16:08:29  07_consistency_transactions.sql : 5 batches, 0 errors, 0.3 s
+2026-12-12 16:08:29  start ISOLATION_DEMO
+2026-12-12 16:08:34  ISOLATION_DEMO : 0 errors
+2026-12-12 16:08:34  start 08_security_recovery.sql
+2026-12-12 16:08:40  08_security_recovery.sql : 11 batches, 0 errors, 5.2 s
+2026-12-12 16:08:40  start 09_recovery_drill.sql
+2026-12-12 16:08:41  09_recovery_drill.sql : 1 batches, 0 errors, 1.2 s
+2026-12-12 16:08:41  === finished, 0 errors ===

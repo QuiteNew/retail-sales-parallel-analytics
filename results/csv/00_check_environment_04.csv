@@ -1,0 +1,4 @@
+name,ConfiguredValue,ValueInUse
+cost threshold for parallelism,5,5
+max degree of parallelism,8,8
+max server memory (MB),2147483647,2147483647

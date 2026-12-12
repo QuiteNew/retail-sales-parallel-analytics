@@ -1,0 +1,7 @@
+QueryName,MaxDop,A_ms,B_ms,A_over_B
+Q5 Top 20 customers in 2024 (one year = 1 of 4 partitions),1,294,177,1.66
+Q5 Top 20 customers in 2024 (one year = 1 of 4 partitions),2,185,121,1.53
+Q5 Top 20 customers in 2024 (one year = 1 of 4 partitions),4,107,64,1.67
+Q6 June 2025 drill-down by category (one month),1,155,16,9.71
+Q6 June 2025 drill-down by category (one month),2,82,18,4.66
+Q6 June 2025 drill-down by category (one month),4,47,15,3.07

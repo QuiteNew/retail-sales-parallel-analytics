@@ -1,0 +1,90 @@
+# Output of sql\08_security_recovery.sql  (server localhost, run 2026-12-12 16:08)
+
+===== batch 1 : 08_security_recovery.sql
+-- Changed database context to 'RetailSalesDW'.
+===== batch 1 finished in 0 ms
+
+===== batch 2 : PART A - SECURITY
+===== batch 2 finished in 5 ms
+
+===== batch 3 : GRANT SELECT ON SCHEMA::dbo TO AnalystRole;                              -- analysts: read only
+===== batch 3 finished in 0 ms
+
+===== batch 4 : IF NOT EXISTS (SELECT 1 FROM sys.masked_columns
+===== batch 4 finished in 17 ms
+
+===== batch 5 : IF DATABASE_PRINCIPAL_ID(N'analyst_demo') IS NULL CREATE USER analyst_demo WITHOUT LOGIN;
+===== batch 5 finished in 1 ms
+
+===== batch 6 : EXECUTE AS USER = N'analyst_demo';
+
+RunningAs
+------------
+analyst_demo
+(1 rows)
+
+CustomerKey | FirstName | LastName | Email
+------------+-----------+----------+--------------
+1           | Marko     | PXXXX    | mXXX@XXXX.com
+2           | Elena     | PXXXX    | eXXX@XXXX.com
+3           | Stefan    | PXXXX    | sXXX@XXXX.com
+4           | Marija    | PXXXX    | mXXX@XXXX.com
+5           | Nikola    | PXXXX    | nXXX@XXXX.com
+(5 rows)
+-- Denied as expected: The UPDATE permission was denied on the object 'DimProduct', database 'RetailSalesDW', schema 'dbo'.
+===== batch 6 finished in 8 ms
+
+===== batch 7 : EXECUTE AS USER = N'etl_demo';
+
+RunningAs
+---------
+etl_demo
+(1 rows)
+
+CustomerKey | FirstName | LastName | Email
+------------+-----------+----------+---------------------------
+1           | Marko     | Petrov   | marko.petrov1@example.com
+2           | Elena     | Petrov   | elena.petrov2@example.com
+3           | Stefan    | Petrov   | stefan.petrov3@example.com
+4           | Marija    | Petrov   | marija.petrov4@example.com
+5           | Nikola    | Petrov   | nikola.petrov5@example.com
+(5 rows)
+===== batch 7 finished in 5 ms
+
+===== batch 8 : SELECT OBJECT_NAME(object_id) AS TableName, name AS ColumnName, masking_function
+
+TableName   | ColumnName | masking_function
+------------+------------+----------------------
+DimCustomer | LastName   | partial(1, "XXXX", 0)
+DimCustomer | Email      | email()
+(2 rows)
+===== batch 8 finished in 6 ms
+
+===== batch 9 : PART B - FAULT TOLERANCE: BACKUP AND VERIFICATION
+-- Backup file: C:\Program Files\Microsoft SQL Server\MSSQL17.MSSQLSERVER\MSSQL\Backup\RetailSalesDW_full.bak
+-- 20 percent processed.
+-- 40 percent processed.
+-- 60 percent processed.
+-- 80 percent processed.
+-- 100 percent processed.
+-- Processed 44616 pages for database 'RetailSalesDW', file 'RetailSalesDW' on file 1.
+-- Processed 12848 pages for database 'RetailSalesDW', file 'FG_Sales_2022' on file 1.
+-- Processed 12872 pages for database 'RetailSalesDW', file 'FG_Sales_2023' on file 1.
+-- Processed 12880 pages for database 'RetailSalesDW', file 'FG_Sales_2024' on file 1.
+-- Processed 12880 pages for database 'RetailSalesDW', file 'FG_Sales_2025' on file 1.
+-- Processed 40 pages for database 'RetailSalesDW', file 'FG_Sales_Future' on file 1.
+-- Processed 2 pages for database 'RetailSalesDW', file 'RetailSalesDW_log' on file 1.
+-- BACKUP DATABASE successfully processed 96138 pages in 0.559 seconds (1343.603 MB/sec).
+-- The backup set on file 1 is valid.
+
+BackupName                | BackupDescription | BackupType | ExpirationDate | Compressed | Position | DeviceType | UserName           | ServerName      | DatabaseName  | DatabaseVersion | DatabaseCreationDate | BackupSize | FirstLSN          | LastLSN           | CheckpointLSN     | DatabaseBackupLSN | BackupStartDate     | BackupFinishDate    | SortOrder | CodePage | UnicodeLocaleId | UnicodeComparisonStyle | CompatibilityLevel | SoftwareVendorId | SoftwareVersionMajor | SoftwareVersionMinor | SoftwareVersionBuild | MachineName     | Flags | BindingID                            | RecoveryForkID                       | Collation            | FamilyGUID                           | HasBulkLoggedData | IsSnapshot | IsReadOnly | IsSingleUser | HasBackupChecksums | IsDamaged | BeginsLogChain | HasIncompleteMetaData | IsForceOffline | IsCopyOnly | FirstRecoveryForkID                  | ForkPointLSN | RecoveryModel | DifferentialBaseLSN | DifferentialBaseGUID | BackupTypeDescription | BackupSetGUID                        | CompressedBackupSize | Containment | KeyAlgorithm | EncryptorThumbprint | EncryptorType | LastValidRestoreTime | TimeZone | CompressionAlgorithm
+--------------------------+-------------------+------------+----------------+------------+----------+------------+--------------------+-----------------+---------------+-----------------+----------------------+------------+-------------------+-------------------+-------------------+-------------------+---------------------+---------------------+-----------+----------+-----------------+------------------------+--------------------+------------------+----------------------+----------------------+----------------------+-----------------+-------+--------------------------------------+--------------------------------------+----------------------+--------------------------------------+-------------------+------------+------------+--------------+--------------------+-----------+----------------+-----------------------+----------------+------------+--------------------------------------+--------------+---------------+---------------------+----------------------+-----------------------+--------------------------------------+----------------------+-------------+--------------+---------------------+---------------+----------------------+----------+---------------------
+RetailSalesDW full backup | NULL              | 1          | NULL           | 0          | 1        | 2          | DESKTOP-H3I8SHG\NC | DESKTOP-H3I8SHG | RetailSalesDW | 998             | 2026-12-12 16:05:37  | 788634624  | 48000011417600001 | 48000011420000001 | 48000011417600001 | 0                 | 2026-12-12 16:08:35 | 2026-12-12 16:08:35 | 0         | 0        | 1033            | 196609                 | 170                | 4608             | 17                   | 0                    | 1000                 | DESKTOP-H3I8SHG | 528   | 39297cb3-3e67-42b3-8ee9-771c1993872f | 00159792-e817-4b79-9deb-f9133dc6789a | Latin1_General_CI_AS | 00159792-e817-4b79-9deb-f9133dc6789a | False             | False      | False      | False        | True               | False     | False          | False                 | False          | False      | 00159792-e817-4b79-9deb-f9133dc6789a | NULL         | SIMPLE        | NULL                | NULL                 | Database              | db9fcb56-db89-4a42-891b-c6ce79ae8b45 | 788634624            | 0           | NULL         | NULL                | NULL          | NULL                 | 0        | NULL
+(1 rows)
+===== batch 9 finished in 777 ms
+
+===== batch 10 : DBCC CHECKDB (RetailSalesDW) WITH NO_INFOMSGS;
+===== batch 10 finished in 4356 ms
+
+===== batch 11 : - Recovery model is SIMPLE here (fine for a coursework warehouse that is reloaded from source);
+===== batch 11 finished in 0 ms

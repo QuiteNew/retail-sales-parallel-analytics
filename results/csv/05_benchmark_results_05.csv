@@ -1,0 +1,10 @@
+Setup,MaxDop,avg_elapsed_ms,avg_cpu_ms,cpu_to_elapsed
+A: Baseline rowstore,1,1098,1098,1.00
+A: Baseline rowstore,2,864,1212,1.40
+A: Baseline rowstore,4,389,1454,3.74
+B: Partitioned rowstore,1,1050,1050,1.00
+B: Partitioned rowstore,2,851,1136,1.34
+B: Partitioned rowstore,4,446,1454,3.26
+C: Partitioned columnstore,1,64,64,1.00
+C: Partitioned columnstore,2,48,65,1.36
+C: Partitioned columnstore,4,47,65,1.37

@@ -1,0 +1,41 @@
+# Automated two-session isolation demo (script 07 part C), server localhost
+
+### Session 1 (writer): price before
+
+ProductKey | PriceBefore
+-----------+------------
+1          | 161.16
+(1 rows)
+
+### Session 1: BEGIN TRANSACTION + UPDATE price * 1.10, NOT committed
+
+ProductKey | PriceInsideOpenTransaction
+-----------+---------------------------
+1          | 177.28
+(1 rows)
+
+### Session 2, C1: READ COMMITTED reader with LOCK_TIMEOUT 5000 ms (expected: blocked)
+!! ERROR: Lock request time out period exceeded.
+   reader waited 5014 ms; blocked by session 1 lock, as expected
+
+### Session 2, C2: READ UNCOMMITTED (dirty read)
+
+ProductKey | DirtyReadPrice
+-----------+---------------
+1          | 177.28
+(1 rows)
+
+### Session 2, C3: SNAPSHOT (not blocked, last committed value)
+
+ProductKey | SnapshotPrice
+-----------+--------------
+1          | 161.16
+(1 rows)
+   snapshot reader answered in 2 ms
+
+### Session 1: ROLLBACK
+
+ProductKey | PriceAfterRollback
+-----------+-------------------
+1          | 161.16
+(1 rows)

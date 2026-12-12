@@ -179,7 +179,7 @@ CREATE TABLE dbo.FactSales_Columnstore
     DiscountPct  decimal(5,2)  NOT NULL,
     SalesAmount  decimal(12,2) NOT NULL,
     CostAmount   decimal(12,2) NOT NULL
-);
+) ON ps_SalesByYear (DateKey);          -- table and index must share the partition scheme
 
 CREATE CLUSTERED COLUMNSTORE INDEX CCI_FactSales_Columnstore
     ON dbo.FactSales_Columnstore

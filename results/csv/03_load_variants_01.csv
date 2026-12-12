@@ -1,0 +1,4 @@
+Design,TotalRows,TotalRevenue,TotalUnits
+A: Baseline,5000000,810149468.59,9536773
+B: Partitioned,5000000,810149468.59,9536773
+C: Columnstore,5000000,810149468.59,9536773

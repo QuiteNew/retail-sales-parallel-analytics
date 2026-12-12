@@ -10,16 +10,18 @@ Anyone on the team can pick up a task from here,.
 
 | Part | State | Where |
 |---|---|---|
-| T-SQL scripts 00-09 (schema, data, 3 designs, benchmark, plans, transactions, security, recovery) | done, **not yet run on a real server** | `sql/` |
+| T-SQL scripts 00-09 (schema, data, 3 designs, benchmark, plans, transactions, security, recovery) | done, run with 0 errors on 12 Dec 2026 | `sql/` |
 | One-click runner (runs everything, saves output) | done | `run_all.cmd`, `tools/` |
-| Report (course template, 11 pages) | text done, **numbers, screenshots, names missing** (yellow `[...]`) | `docs/Databases 2 Project Report.docx` |
-| Slides (11 slides, speaker notes, 3 presenters) | done, **numbers on slides 9-11, plan screenshot on slide 6, names missing** (`[__]`) | online deck (owner shares it), export to `docs/` |
-| Benchmark results | **missing: needs SQL Server installed** | `results/` (after the run) |
+| Report (course template, 12 pages) | text and all measured numbers done; **screenshots, names, IDs missing** (yellow `[...]`) | `docs/Databases 2 Project Report.docx` |
+| Slides (11 slides, speaker notes, 3 presenters) | done with real numbers; **plan screenshot on slide 6 and names missing** | online deck (owner shares it), export to `docs/` |
+| Benchmark results | done (SQL Server 2025 Standard Developer, Ryzen 7 9700X) | `results/`, `plans/` |
 | Screenshots | **missing** | `screenshots/` |
 
 ## 2. Tasks in order
 
-### Phase 1: Run the experiment (one person, one PC, about 45 minutes)
+### Phase 1: Run the experiment: DONE (12 Dec 2026, whole run 3 minutes, 0 errors)
+Only needed again if a script changes. Rerunning changes the numbers slightly, and then the report and slides must be updated to match.
+
 All numbers must come from **one machine**, the desktop with the Ryzen 7 9700X (8 cores / 16 threads, 31 GB RAM, NVMe SSD).
 
 - [ ] Install **SQL Server 2025 Developer** (free): https://aka.ms/getsqlserver, run the installer, choose **Basic**. SSMS alone is not enough; it is only the client.
@@ -42,8 +44,9 @@ Save as PNG in `screenshots/` with the names below.
 | `s5_masking.png` | masked e-mail and surname for `analyst_demo` | `results/08_security_recovery.txt`, batch A4 |
 | `s6_backup_restore.png` | "backup set is valid" + rows before/after restore | `results/08_security_recovery.txt`, `results/09_recovery_drill.txt` |
 
-### Phase 3: Fill the report (1-2 hours)
-Replace every yellow `[...]` in `docs/Databases 2 Project Report.docx`. Use only measured values; never invent or round to look better.
+### Phase 3: Fill the report (30 minutes; the measured numbers are already in)
+The table below shows where each number came from, so you can explain it in Q&A. Still to do: screenshots, names, IDs, responsibilities, author field.
+Replace every remaining yellow `[...]` in `docs/Databases 2 Project Report.docx`. Use only measured values; never invent or round to look better.
 
 | Placeholder | Source |
 |---|---|
@@ -54,7 +57,7 @@ Replace every yellow `[...]` in `docs/Databases 2 Project Report.docx`. Use only
 | RQ1 sentence (x, y, z, CPU/elapsed ratio) | R1 and R2 for design A, R5 for CPU vs elapsed |
 | RQ2 sentence (logical reads a, b; times) | `results/06_execution_plans.txt`, block 3: the two `logical reads` lines (Baseline vs Partitioned); R4 for times |
 | RQ3 sentence (MB, compression ratio) | `results/03_load_variants.txt`, grid V3 (UsedMB); R1 |
-| Express-only sentence in 4.2 | **delete it** if the edition is Developer (no batch-mode thread limit) |
+| RQ3 batch-mode sentence | Standard Developer limits batch mode to 2 threads: plan `plans/06_block4_plan1.sqlplan` shows DegreeOfParallelism 2 |
 | Table 6 (space, speed-up) | V3 and R2 |
 | Screenshot grid (3.3) | the six PNGs above, about 7 cm wide |
 | Cover: names, IDs; Table 7 responsibilities; GitHub link | team |
@@ -62,11 +65,10 @@ Replace every yellow `[...]` in `docs/Databases 2 Project Report.docx`. Use only
 
 Then: update the table of contents (right-click > Update Field), check the total is **at most 12 pages**, export a PDF.
 
-### Phase 4: Fill the slides (45 minutes)
-- [ ] Slide 9: the two big numbers and the table (same values as report Tables 4 and 5).
-- [ ] Slide 10: ms and MB per design. Slide 11: the three findings with real numbers.
+### Phase 4: Finish the slides (20 minutes)
+- [x] Slides 8-11: real numbers filled in (same values as the report).
 - [ ] Slide 6: replace the dashed box with `s2_partition_elimination.png` or the Q5 plan.
-- [ ] Cover and footers: real names. Remove the Express sentence from the slide 9 notes if on Developer.
+- [ ] Cover and footers: real names.
 - [ ] Download as PowerPoint and save it to `docs/` (the course asks for PowerPoint).
 
 ### Phase 5: Rehearse (1 hour)

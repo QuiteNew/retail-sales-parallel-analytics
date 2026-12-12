@@ -1,0 +1,28 @@
+# Output of sql\00_check_environment.sql  (server localhost, run 2026-12-12 16:05)
+
+===== batch 1 : 00_check_environment.sql
+
+ServerName      | Edition                             | ProductVersion | ProductLevel
+----------------+-------------------------------------+----------------+-------------
+DESKTOP-H3I8SHG | Standard Developer Edition (64-bit) | 17.0.1000.7    | RTM
+(1 rows)
+
+FullVersionString
+--------------------------------------------------------------------------------
+Microsoft SQL Server 2025 (RTM) - 17.0.1000.7 (X64) 
+	Oct 21 2025 12:05:57 
+	...
+(1 rows)
+
+LogicalCpus | HyperthreadRatio | SchedulersInUse | PhysicalMemoryMB
+------------+------------------+-----------------+-----------------
+16          | 16               | 16              | 31860
+(1 rows)
+
+name                           | ConfiguredValue | ValueInUse
+-------------------------------+-----------------+-----------
+cost threshold for parallelism | 5               | 5
+max degree of parallelism      | 8               | 8
+max server memory (MB)         | 2147483647      | 2147483647
+(3 rows)
+===== batch 1 finished in 46 ms

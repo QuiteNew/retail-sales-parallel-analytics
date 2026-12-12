@@ -1,0 +1,350 @@
+# Output of sql\05_benchmark_results.sql  (server localhost, run 2026-12-12 16:08)
+
+===== batch 1 : 05_benchmark_results.sql
+-- Changed database context to 'RetailSalesDW'.
+-- Warning: Null value is eliminated by an aggregate or other SET operation.
+
+Setup                      | QueryName                                                     | ms_dop1 | ms_dop2 | ms_dop4
+---------------------------+---------------------------------------------------------------+---------+---------+--------
+A: Baseline rowstore       | Q1 Full-scan KPI totals                                       | 742     | 386     | 194
+A: Baseline rowstore       | Q2 Monthly revenue trend (join DimDate)                       | 637     | 428     | 222
+A: Baseline rowstore       | Q3 Revenue by category and region (2 joins)                   | 1852    | 1259    | 647
+A: Baseline rowstore       | Q4 Top 20 products by profit                                  | 666     | 364     | 199
+A: Baseline rowstore       | Q5 Top 20 customers in 2024 (one year = 1 of 4 partitions)    | 294     | 185     | 107
+A: Baseline rowstore       | Q6 June 2025 drill-down by category (one month)               | 155     | 82      | 47
+A: Baseline rowstore       | Q7 Star join: quarter x category x region x segment (4 joins) | 3342    | 3342    | 1309
+B: Partitioned rowstore    | Q1 Full-scan KPI totals                                       | 744     | 374     | 197
+B: Partitioned rowstore    | Q2 Monthly revenue trend (join DimDate)                       | 461     | 458     | 457
+B: Partitioned rowstore    | Q3 Revenue by category and region (2 joins)                   | 1933    | 1211    | 633
+B: Partitioned rowstore    | Q4 Top 20 products by profit                                  | 680     | 387     | 203
+B: Partitioned rowstore    | Q5 Top 20 customers in 2024 (one year = 1 of 4 partitions)    | 177     | 121     | 64
+B: Partitioned rowstore    | Q6 June 2025 drill-down by category (one month)               | 16      | 18      | 15
+B: Partitioned rowstore    | Q7 Star join: quarter x category x region x segment (4 joins) | 3341    | 3387    | 1550
+C: Partitioned columnstore | Q1 Full-scan KPI totals                                       | 30      | 30      | 29
+C: Partitioned columnstore | Q2 Monthly revenue trend (join DimDate)                       | 48      | 48      | 47
+C: Partitioned columnstore | Q3 Revenue by category and region (2 joins)                   | 85      | 49      | 48
+C: Partitioned columnstore | Q4 Top 20 products by profit                                  | 63      | 63      | 62
+C: Partitioned columnstore | Q5 Top 20 customers in 2024 (one year = 1 of 4 partitions)    | 37      | 36      | 37
+C: Partitioned columnstore | Q6 June 2025 drill-down by category (one month)               | 9       | 9       | 8
+C: Partitioned columnstore | Q7 Star join: quarter x category x region x segment (4 joins) | 175     | 99      | 100
+(21 rows)
+
+Setup                      | QueryName                                                     | speedup_dop2 | speedup_dop4 | efficiency_dop4
+---------------------------+---------------------------------------------------------------+--------------+--------------+----------------
+A: Baseline rowstore       | Q1 Full-scan KPI totals                                       | 1.92         | 3.82         | 0.96
+A: Baseline rowstore       | Q2 Monthly revenue trend (join DimDate)                       | 1.49         | 2.87         | 0.72
+A: Baseline rowstore       | Q3 Revenue by category and region (2 joins)                   | 1.47         | 2.86         | 0.72
+A: Baseline rowstore       | Q4 Top 20 products by profit                                  | 1.83         | 3.35         | 0.84
+A: Baseline rowstore       | Q5 Top 20 customers in 2024 (one year = 1 of 4 partitions)    | 1.59         | 2.76         | 0.69
+A: Baseline rowstore       | Q6 June 2025 drill-down by category (one month)               | 1.89         | 3.30         | 0.83
+A: Baseline rowstore       | Q7 Star join: quarter x category x region x segment (4 joins) | 1.00         | 2.55         | 0.64
+B: Partitioned rowstore    | Q1 Full-scan KPI totals                                       | 1.99         | 3.77         | 0.94
+B: Partitioned rowstore    | Q2 Monthly revenue trend (join DimDate)                       | 1.01         | 1.01         | 0.25
+B: Partitioned rowstore    | Q3 Revenue by category and region (2 joins)                   | 1.60         | 3.05         | 0.76
+B: Partitioned rowstore    | Q4 Top 20 products by profit                                  | 1.76         | 3.35         | 0.84
+B: Partitioned rowstore    | Q5 Top 20 customers in 2024 (one year = 1 of 4 partitions)    | 1.47         | 2.77         | 0.69
+B: Partitioned rowstore    | Q6 June 2025 drill-down by category (one month)               | 0.91         | 1.04         | 0.26
+B: Partitioned rowstore    | Q7 Star join: quarter x category x region x segment (4 joins) | 0.99         | 2.16         | 0.54
+C: Partitioned columnstore | Q1 Full-scan KPI totals                                       | 1.02         | 1.03         | 0.26
+C: Partitioned columnstore | Q2 Monthly revenue trend (join DimDate)                       | 1.01         | 1.02         | 0.26
+C: Partitioned columnstore | Q3 Revenue by category and region (2 joins)                   | 1.74         | 1.77         | 0.44
+C: Partitioned columnstore | Q4 Top 20 products by profit                                  | 1.01         | 1.01         | 0.25
+C: Partitioned columnstore | Q5 Top 20 customers in 2024 (one year = 1 of 4 partitions)    | 1.03         | 1.01         | 0.25
+C: Partitioned columnstore | Q6 June 2025 drill-down by category (one month)               | 1.08         | 1.12         | 0.28
+C: Partitioned columnstore | Q7 Star join: quarter x category x region x segment (4 joins) | 1.76         | 1.75         | 0.44
+(21 rows)
+
+QueryName                                                     | A_serial_ms | B_best_ms | B_times_faster | C_best_ms | C_times_faster
+--------------------------------------------------------------+-------------+-----------+----------------+-----------+---------------
+Q1 Full-scan KPI totals                                       | 742         | 197       | 3.76           | 29        | 25.28
+Q2 Monthly revenue trend (join DimDate)                       | 637         | 457       | 1.39           | 47        | 13.45
+Q3 Revenue by category and region (2 joins)                   | 1852        | 633       | 2.93           | 48        | 38.32
+Q4 Top 20 products by profit                                  | 666         | 203       | 3.28           | 62        | 10.68
+Q5 Top 20 customers in 2024 (one year = 1 of 4 partitions)    | 294         | 64        | 4.59           | 36        | 8.17
+Q6 June 2025 drill-down by category (one month)               | 155         | 15        | 10.13          | 8         | 18.64
+Q7 Star join: quarter x category x region x segment (4 joins) | 3342        | 1550      | 2.16           | 99        | 33.64
+(7 rows)
+
+QueryName                                                  | MaxDop | A_ms | B_ms | A_over_B
+-----------------------------------------------------------+--------+------+------+---------
+Q5 Top 20 customers in 2024 (one year = 1 of 4 partitions) | 1      | 294  | 177  | 1.66
+Q5 Top 20 customers in 2024 (one year = 1 of 4 partitions) | 2      | 185  | 121  | 1.53
+Q5 Top 20 customers in 2024 (one year = 1 of 4 partitions) | 4      | 107  | 64   | 1.67
+Q6 June 2025 drill-down by category (one month)            | 1      | 155  | 16   | 9.71
+Q6 June 2025 drill-down by category (one month)            | 2      | 82   | 18   | 4.66
+Q6 June 2025 drill-down by category (one month)            | 4      | 47   | 15   | 3.07
+(6 rows)
+
+Setup                      | MaxDop | avg_elapsed_ms | avg_cpu_ms | cpu_to_elapsed
+---------------------------+--------+----------------+------------+---------------
+A: Baseline rowstore       | 1      | 1098           | 1098       | 1.00
+A: Baseline rowstore       | 2      | 864            | 1212       | 1.40
+A: Baseline rowstore       | 4      | 389            | 1454       | 3.74
+B: Partitioned rowstore    | 1      | 1050           | 1050       | 1.00
+B: Partitioned rowstore    | 2      | 851            | 1136       | 1.34
+B: Partitioned rowstore    | 4      | 446            | 1454       | 3.26
+C: Partitioned columnstore | 1      | 64             | 64         | 1.00
+C: Partitioned columnstore | 2      | 48             | 65         | 1.36
+C: Partitioned columnstore | 4      | 47             | 65         | 1.37
+(9 rows)
+
+Setup                      | MaxDop | QueryName                                                     | min_ms | max_ms | stdev_ms
+---------------------------+--------+---------------------------------------------------------------+--------+--------+---------
+A: Baseline rowstore       | 1      | Q1 Full-scan KPI totals                                       | 733    | 757    | 13.3
+A: Baseline rowstore       | 1      | Q2 Monthly revenue trend (join DimDate)                       | 629    | 648    | 10.0
+A: Baseline rowstore       | 1      | Q3 Revenue by category and region (2 joins)                   | 1849   | 1859   | 5.8
+A: Baseline rowstore       | 1      | Q4 Top 20 products by profit                                  | 665    | 666    | 0.6
+A: Baseline rowstore       | 1      | Q5 Top 20 customers in 2024 (one year = 1 of 4 partitions)    | 290    | 300    | 5.3
+A: Baseline rowstore       | 1      | Q6 June 2025 drill-down by category (one month)               | 154    | 156    | 1.2
+A: Baseline rowstore       | 1      | Q7 Star join: quarter x category x region x segment (4 joins) | 3286   | 3433   | 79.7
+A: Baseline rowstore       | 2      | Q1 Full-scan KPI totals                                       | 373    | 394    | 11.2
+A: Baseline rowstore       | 2      | Q2 Monthly revenue trend (join DimDate)                       | 427    | 429    | 1.2
+A: Baseline rowstore       | 2      | Q3 Revenue by category and region (2 joins)                   | 1252   | 1269   | 9.1
+A: Baseline rowstore       | 2      | Q4 Top 20 products by profit                                  | 359    | 371    | 6.1
+A: Baseline rowstore       | 2      | Q5 Top 20 customers in 2024 (one year = 1 of 4 partitions)    | 177    | 197    | 10.6
+A: Baseline rowstore       | 2      | Q6 June 2025 drill-down by category (one month)               | 82     | 83     | 0.6
+A: Baseline rowstore       | 2      | Q7 Star join: quarter x category x region x segment (4 joins) | 3273   | 3450   | 94.7
+A: Baseline rowstore       | 4      | Q1 Full-scan KPI totals                                       | 194    | 194    | 0.0
+A: Baseline rowstore       | 4      | Q2 Monthly revenue trend (join DimDate)                       | 221    | 223    | 1.0
+A: Baseline rowstore       | 4      | Q3 Revenue by category and region (2 joins)                   | 630    | 661    | 15.6
+A: Baseline rowstore       | 4      | Q4 Top 20 products by profit                                  | 194    | 203    | 4.6
+A: Baseline rowstore       | 4      | Q5 Top 20 customers in 2024 (one year = 1 of 4 partitions)    | 103    | 112    | 4.7
+A: Baseline rowstore       | 4      | Q6 June 2025 drill-down by category (one month)               | 47     | 47     | 0.0
+A: Baseline rowstore       | 4      | Q7 Star join: quarter x category x region x segment (4 joins) | 1285   | 1328   | 21.8
+B: Partitioned rowstore    | 1      | Q1 Full-scan KPI totals                                       | 736    | 754    | 9.3
+B: Partitioned rowstore    | 1      | Q2 Monthly revenue trend (join DimDate)                       | 456    | 467    | 5.5
+B: Partitioned rowstore    | 1      | Q3 Revenue by category and region (2 joins)                   | 1911   | 1958   | 23.7
+B: Partitioned rowstore    | 1      | Q4 Top 20 products by profit                                  | 679    | 681    | 1.0
+B: Partitioned rowstore    | 1      | Q5 Top 20 customers in 2024 (one year = 1 of 4 partitions)    | 176    | 179    | 1.7
+B: Partitioned rowstore    | 1      | Q6 June 2025 drill-down by category (one month)               | 16     | 16     | 0.0
+B: Partitioned rowstore    | 1      | Q7 Star join: quarter x category x region x segment (4 joins) | 3269   | 3432   | 83.3
+B: Partitioned rowstore    | 2      | Q1 Full-scan KPI totals                                       | 372    | 377    | 2.9
+B: Partitioned rowstore    | 2      | Q2 Monthly revenue trend (join DimDate)                       | 453    | 468    | 8.4
+B: Partitioned rowstore    | 2      | Q3 Revenue by category and region (2 joins)                   | 1204   | 1218   | 7.0
+B: Partitioned rowstore    | 2      | Q4 Top 20 products by profit                                  | 378    | 402    | 12.9
+B: Partitioned rowstore    | 2      | Q5 Top 20 customers in 2024 (one year = 1 of 4 partitions)    | 118    | 125    | 3.8
+B: Partitioned rowstore    | 2      | Q6 June 2025 drill-down by category (one month)               | 16     | 21     | 2.9
+B: Partitioned rowstore    | 2      | Q7 Star join: quarter x category x region x segment (4 joins) | 3306   | 3544   | 135.7
+B: Partitioned rowstore    | 4      | Q1 Full-scan KPI totals                                       | 194    | 202    | 4.2
+B: Partitioned rowstore    | 4      | Q2 Monthly revenue trend (join DimDate)                       | 453    | 464    | 6.1
+B: Partitioned rowstore    | 4      | Q3 Revenue by category and region (2 joins)                   | 629    | 640    | 6.1
+B: Partitioned rowstore    | 4      | Q4 Top 20 products by profit                                  | 198    | 212    | 7.8
+B: Partitioned rowstore    | 4      | Q5 Top 20 customers in 2024 (one year = 1 of 4 partitions)    | 63     | 65     | 1.0
+B: Partitioned rowstore    | 4      | Q6 June 2025 drill-down by category (one month)               | 15     | 16     | 0.6
+B: Partitioned rowstore    | 4      | Q7 Star join: quarter x category x region x segment (4 joins) | 1512   | 1574   | 33.1
+C: Partitioned columnstore | 1      | Q1 Full-scan KPI totals                                       | 30     | 31     | 0.6
+C: Partitioned columnstore | 1      | Q2 Monthly revenue trend (join DimDate)                       | 48     | 49     | 0.6
+C: Partitioned columnstore | 1      | Q3 Revenue by category and region (2 joins)                   | 85     | 86     | 0.6
+C: Partitioned columnstore | 1      | Q4 Top 20 products by profit                                  | 62     | 64     | 1.0
+C: Partitioned columnstore | 1      | Q5 Top 20 customers in 2024 (one year = 1 of 4 partitions)    | 37     | 37     | 0.0
+C: Partitioned columnstore | 1      | Q6 June 2025 drill-down by category (one month)               | 9      | 10     | 0.6
+C: Partitioned columnstore | 1      | Q7 Star join: quarter x category x region x segment (4 joins) | 175    | 175    | 0.0
+C: Partitioned columnstore | 2      | Q1 Full-scan KPI totals                                       | 29     | 30     | 0.6
+C: Partitioned columnstore | 2      | Q2 Monthly revenue trend (join DimDate)                       | 47     | 48     | 0.6
+C: Partitioned columnstore | 2      | Q3 Revenue by category and region (2 joins)                   | 48     | 50     | 1.0
+C: Partitioned columnstore | 2      | Q4 Top 20 products by profit                                  | 62     | 63     | 0.6
+C: Partitioned columnstore | 2      | Q5 Top 20 customers in 2024 (one year = 1 of 4 partitions)    | 36     | 36     | 0.0
+C: Partitioned columnstore | 2      | Q6 June 2025 drill-down by category (one month)               | 8      | 9      | 0.6
+C: Partitioned columnstore | 2      | Q7 Star join: quarter x category x region x segment (4 joins) | 99     | 100    | 0.6
+C: Partitioned columnstore | 4      | Q1 Full-scan KPI totals                                       | 29     | 30     | 0.6
+C: Partitioned columnstore | 4      | Q2 Monthly revenue trend (join DimDate)                       | 47     | 48     | 0.6
+C: Partitioned columnstore | 4      | Q3 Revenue by category and region (2 joins)                   | 48     | 49     | 0.6
+C: Partitioned columnstore | 4      | Q4 Top 20 products by profit                                  | 62     | 63     | 0.6
+C: Partitioned columnstore | 4      | Q5 Top 20 customers in 2024 (one year = 1 of 4 partitions)    | 36     | 37     | 0.6
+C: Partitioned columnstore | 4      | Q6 June 2025 drill-down by category (one month)               | 8      | 9      | 0.6
+C: Partitioned columnstore | 4      | Q7 Star join: quarter x category x region x segment (4 joins) | 100    | 100    | 0.0
+(63 rows)
+
+Setup                      | MaxDop | QueryId | RunNo | ElapsedMs | CpuMs
+---------------------------+--------+---------+-------+-----------+------
+A: Baseline rowstore       | 1      | 1       | 1     | 735       | 735
+A: Baseline rowstore       | 1      | 1       | 2     | 757       | 757
+A: Baseline rowstore       | 1      | 1       | 3     | 733       | 733
+A: Baseline rowstore       | 1      | 2       | 1     | 633       | 633
+A: Baseline rowstore       | 1      | 2       | 2     | 648       | 648
+A: Baseline rowstore       | 1      | 2       | 3     | 629       | 629
+A: Baseline rowstore       | 1      | 3       | 1     | 1859      | 1860
+A: Baseline rowstore       | 1      | 3       | 2     | 1849      | 1849
+A: Baseline rowstore       | 1      | 3       | 3     | 1849      | 1849
+A: Baseline rowstore       | 1      | 4       | 1     | 666       | 666
+A: Baseline rowstore       | 1      | 4       | 2     | 666       | 667
+A: Baseline rowstore       | 1      | 4       | 3     | 665       | 665
+A: Baseline rowstore       | 1      | 5       | 1     | 300       | 300
+A: Baseline rowstore       | 1      | 5       | 2     | 292       | 292
+A: Baseline rowstore       | 1      | 5       | 3     | 290       | 290
+A: Baseline rowstore       | 1      | 6       | 1     | 156       | 157
+A: Baseline rowstore       | 1      | 6       | 2     | 156       | 156
+A: Baseline rowstore       | 1      | 6       | 3     | 154       | 154
+A: Baseline rowstore       | 1      | 7       | 1     | 3286      | 3286
+A: Baseline rowstore       | 1      | 7       | 2     | 3433      | 3433
+A: Baseline rowstore       | 1      | 7       | 3     | 3306      | 3306
+A: Baseline rowstore       | 2      | 1       | 1     | 373       | 737
+A: Baseline rowstore       | 2      | 1       | 2     | 394       | 780
+A: Baseline rowstore       | 2      | 1       | 3     | 390       | 773
+A: Baseline rowstore       | 2      | 2       | 1     | 429       | 838
+A: Baseline rowstore       | 2      | 2       | 2     | 429       | 840
+A: Baseline rowstore       | 2      | 2       | 3     | 427       | 837
+A: Baseline rowstore       | 2      | 3       | 1     | 1269      | 2319
+A: Baseline rowstore       | 2      | 3       | 2     | 1252      | 2306
+A: Baseline rowstore       | 2      | 3       | 3     | 1255      | 2301
+A: Baseline rowstore       | 2      | 4       | 1     | 363       | 722
+A: Baseline rowstore       | 2      | 4       | 2     | 371       | 735
+A: Baseline rowstore       | 2      | 4       | 3     | 359       | 711
+A: Baseline rowstore       | 2      | 5       | 1     | 197       | 355
+A: Baseline rowstore       | 2      | 5       | 2     | 177       | 344
+A: Baseline rowstore       | 2      | 5       | 3     | 181       | 349
+A: Baseline rowstore       | 2      | 6       | 1     | 82        | 159
+A: Baseline rowstore       | 2      | 6       | 2     | 83        | 157
+A: Baseline rowstore       | 2      | 6       | 3     | 82        | 156
+A: Baseline rowstore       | 2      | 7       | 1     | 3450      | 3450
+A: Baseline rowstore       | 2      | 7       | 2     | 3303      | 3303
+A: Baseline rowstore       | 2      | 7       | 3     | 3273      | 3274
+A: Baseline rowstore       | 4      | 1       | 1     | 194       | 753
+A: Baseline rowstore       | 4      | 1       | 2     | 194       | 752
+A: Baseline rowstore       | 4      | 1       | 3     | 194       | 753
+A: Baseline rowstore       | 4      | 2       | 1     | 221       | 860
+A: Baseline rowstore       | 4      | 2       | 2     | 223       | 864
+A: Baseline rowstore       | 4      | 2       | 3     | 222       | 861
+A: Baseline rowstore       | 4      | 3       | 1     | 630       | 2434
+A: Baseline rowstore       | 4      | 3       | 2     | 661       | 2544
+A: Baseline rowstore       | 4      | 3       | 3     | 649       | 2495
+A: Baseline rowstore       | 4      | 4       | 1     | 194       | 756
+A: Baseline rowstore       | 4      | 4       | 2     | 200       | 777
+A: Baseline rowstore       | 4      | 4       | 3     | 203       | 785
+A: Baseline rowstore       | 4      | 5       | 1     | 105       | 375
+A: Baseline rowstore       | 4      | 5       | 2     | 112       | 379
+A: Baseline rowstore       | 4      | 5       | 3     | 103       | 384
+A: Baseline rowstore       | 4      | 6       | 1     | 47        | 172
+A: Baseline rowstore       | 4      | 6       | 2     | 47        | 172
+A: Baseline rowstore       | 4      | 6       | 3     | 47        | 170
+A: Baseline rowstore       | 4      | 7       | 1     | 1285      | 4684
+A: Baseline rowstore       | 4      | 7       | 2     | 1328      | 4810
+A: Baseline rowstore       | 4      | 7       | 3     | 1313      | 4751
+B: Partitioned rowstore    | 1      | 1       | 1     | 736       | 736
+B: Partitioned rowstore    | 1      | 1       | 2     | 741       | 741
+B: Partitioned rowstore    | 1      | 1       | 3     | 754       | 754
+B: Partitioned rowstore    | 1      | 2       | 1     | 467       | 467
+B: Partitioned rowstore    | 1      | 2       | 2     | 456       | 457
+B: Partitioned rowstore    | 1      | 2       | 3     | 461       | 460
+B: Partitioned rowstore    | 1      | 3       | 1     | 1911      | 1912
+B: Partitioned rowstore    | 1      | 3       | 2     | 1958      | 1959
+B: Partitioned rowstore    | 1      | 3       | 3     | 1929      | 1928
+B: Partitioned rowstore    | 1      | 4       | 1     | 681       | 682
+B: Partitioned rowstore    | 1      | 4       | 2     | 679       | 679
+B: Partitioned rowstore    | 1      | 4       | 3     | 680       | 680
+B: Partitioned rowstore    | 1      | 5       | 1     | 176       | 177
+B: Partitioned rowstore    | 1      | 5       | 2     | 179       | 179
+B: Partitioned rowstore    | 1      | 5       | 3     | 176       | 176
+B: Partitioned rowstore    | 1      | 6       | 1     | 16        | 15
+B: Partitioned rowstore    | 1      | 6       | 2     | 16        | 15
+B: Partitioned rowstore    | 1      | 6       | 3     | 16        | 15
+B: Partitioned rowstore    | 1      | 7       | 1     | 3269      | 3269
+B: Partitioned rowstore    | 1      | 7       | 2     | 3432      | 3430
+B: Partitioned rowstore    | 1      | 7       | 3     | 3321      | 3320
+B: Partitioned rowstore    | 2      | 1       | 1     | 372       | 736
+B: Partitioned rowstore    | 2      | 1       | 2     | 377       | 745
+B: Partitioned rowstore    | 2      | 1       | 3     | 372       | 739
+B: Partitioned rowstore    | 2      | 2       | 1     | 468       | 468
+B: Partitioned rowstore    | 2      | 2       | 2     | 453       | 454
+B: Partitioned rowstore    | 2      | 2       | 3     | 454       | 453
+B: Partitioned rowstore    | 2      | 3       | 1     | 1204      | 2358
+B: Partitioned rowstore    | 2      | 3       | 2     | 1210      | 2353
+B: Partitioned rowstore    | 2      | 3       | 3     | 1218      | 2369
+B: Partitioned rowstore    | 2      | 4       | 1     | 378       | 751
+B: Partitioned rowstore    | 2      | 4       | 2     | 382       | 749
+B: Partitioned rowstore    | 2      | 4       | 3     | 402       | 768
+B: Partitioned rowstore    | 2      | 5       | 1     | 118       | 231
+B: Partitioned rowstore    | 2      | 5       | 2     | 125       | 243
+B: Partitioned rowstore    | 2      | 5       | 3     | 119       | 232
+B: Partitioned rowstore    | 2      | 6       | 1     | 16        | 15
+B: Partitioned rowstore    | 2      | 6       | 2     | 16        | 16
+B: Partitioned rowstore    | 2      | 6       | 3     | 21        | 21
+B: Partitioned rowstore    | 2      | 7       | 1     | 3312      | 3312
+B: Partitioned rowstore    | 2      | 7       | 2     | 3544      | 3544
+B: Partitioned rowstore    | 2      | 7       | 3     | 3306      | 3306
+B: Partitioned rowstore    | 4      | 1       | 1     | 196       | 774
+B: Partitioned rowstore    | 4      | 1       | 2     | 202       | 792
+B: Partitioned rowstore    | 4      | 1       | 3     | 194       | 765
+B: Partitioned rowstore    | 4      | 2       | 1     | 464       | 464
+B: Partitioned rowstore    | 4      | 2       | 2     | 454       | 454
+B: Partitioned rowstore    | 4      | 2       | 3     | 453       | 454
+B: Partitioned rowstore    | 4      | 3       | 1     | 629       | 2436
+B: Partitioned rowstore    | 4      | 3       | 2     | 630       | 2436
+B: Partitioned rowstore    | 4      | 3       | 3     | 640       | 2466
+B: Partitioned rowstore    | 4      | 4       | 1     | 212       | 803
+B: Partitioned rowstore    | 4      | 4       | 2     | 198       | 771
+B: Partitioned rowstore    | 4      | 4       | 3     | 199       | 774
+B: Partitioned rowstore    | 4      | 5       | 1     | 63        | 235
+B: Partitioned rowstore    | 4      | 5       | 2     | 65        | 246
+B: Partitioned rowstore    | 4      | 5       | 3     | 64        | 242
+B: Partitioned rowstore    | 4      | 6       | 1     | 15        | 15
+B: Partitioned rowstore    | 4      | 6       | 2     | 16        | 16
+B: Partitioned rowstore    | 4      | 6       | 3     | 15        | 15
+B: Partitioned rowstore    | 4      | 7       | 1     | 1512      | 5324
+B: Partitioned rowstore    | 4      | 7       | 2     | 1574      | 5542
+B: Partitioned rowstore    | 4      | 7       | 3     | 1563      | 5508
+C: Partitioned columnstore | 1      | 1       | 1     | 30        | 30
+C: Partitioned columnstore | 1      | 1       | 2     | 31        | 31
+C: Partitioned columnstore | 1      | 1       | 3     | 30        | 30
+C: Partitioned columnstore | 1      | 2       | 1     | 48        | 48
+C: Partitioned columnstore | 1      | 2       | 2     | 49        | 49
+C: Partitioned columnstore | 1      | 2       | 3     | 48        | 48
+C: Partitioned columnstore | 1      | 3       | 1     | 86        | 85
+C: Partitioned columnstore | 1      | 3       | 2     | 85        | 85
+C: Partitioned columnstore | 1      | 3       | 3     | 85        | 86
+C: Partitioned columnstore | 1      | 4       | 1     | 63        | 63
+C: Partitioned columnstore | 1      | 4       | 2     | 64        | 64
+C: Partitioned columnstore | 1      | 4       | 3     | 62        | 62
+C: Partitioned columnstore | 1      | 5       | 1     | 37        | 37
+C: Partitioned columnstore | 1      | 5       | 2     | 37        | 37
+C: Partitioned columnstore | 1      | 5       | 3     | 37        | 37
+C: Partitioned columnstore | 1      | 6       | 1     | 9         | 9
+C: Partitioned columnstore | 1      | 6       | 2     | 9         | 9
+C: Partitioned columnstore | 1      | 6       | 3     | 10        | 9
+C: Partitioned columnstore | 1      | 7       | 1     | 175       | 175
+C: Partitioned columnstore | 1      | 7       | 2     | 175       | 176
+C: Partitioned columnstore | 1      | 7       | 3     | 175       | 175
+C: Partitioned columnstore | 2      | 1       | 1     | 30        | 29
+C: Partitioned columnstore | 2      | 1       | 2     | 29        | 30
+C: Partitioned columnstore | 2      | 1       | 3     | 30        | 30
+C: Partitioned columnstore | 2      | 2       | 1     | 48        | 47
+C: Partitioned columnstore | 2      | 2       | 2     | 48        | 48
+C: Partitioned columnstore | 2      | 2       | 3     | 47        | 48
+C: Partitioned columnstore | 2      | 3       | 1     | 50        | 89
+C: Partitioned columnstore | 2      | 3       | 2     | 48        | 87
+C: Partitioned columnstore | 2      | 3       | 3     | 49        | 87
+C: Partitioned columnstore | 2      | 4       | 1     | 63        | 63
+C: Partitioned columnstore | 2      | 4       | 2     | 62        | 62
+C: Partitioned columnstore | 2      | 4       | 3     | 63        | 62
+C: Partitioned columnstore | 2      | 5       | 1     | 36        | 36
+C: Partitioned columnstore | 2      | 5       | 2     | 36        | 36
+C: Partitioned columnstore | 2      | 5       | 3     | 36        | 37
+C: Partitioned columnstore | 2      | 6       | 1     | 9         | 9
+C: Partitioned columnstore | 2      | 6       | 2     | 8         | 9
+C: Partitioned columnstore | 2      | 6       | 3     | 9         | 8
+C: Partitioned columnstore | 2      | 7       | 1     | 100       | 181
+C: Partitioned columnstore | 2      | 7       | 2     | 99        | 181
+C: Partitioned columnstore | 2      | 7       | 3     | 99        | 181
+C: Partitioned columnstore | 4      | 1       | 1     | 29        | 29
+C: Partitioned columnstore | 4      | 1       | 2     | 29        | 29
+C: Partitioned columnstore | 4      | 1       | 3     | 30        | 31
+C: Partitioned columnstore | 4      | 2       | 1     | 47        | 48
+C: Partitioned columnstore | 4      | 2       | 2     | 48        | 48
+C: Partitioned columnstore | 4      | 2       | 3     | 47        | 47
+C: Partitioned columnstore | 4      | 3       | 1     | 49        | 88
+C: Partitioned columnstore | 4      | 3       | 2     | 48        | 87
+C: Partitioned columnstore | 4      | 3       | 3     | 48        | 88
+C: Partitioned columnstore | 4      | 4       | 1     | 63        | 62
+C: Partitioned columnstore | 4      | 4       | 2     | 62        | 63
+C: Partitioned columnstore | 4      | 4       | 3     | 62        | 62
+C: Partitioned columnstore | 4      | 5       | 1     | 37        | 36
+C: Partitioned columnstore | 4      | 5       | 2     | 36        | 36
+C: Partitioned columnstore | 4      | 5       | 3     | 37        | 37
+C: Partitioned columnstore | 4      | 6       | 1     | 9         | 9
+C: Partitioned columnstore | 4      | 6       | 2     | 8         | 9
+C: Partitioned columnstore | 4      | 6       | 3     | 8         | 9
+C: Partitioned columnstore | 4      | 7       | 1     | 100       | 181
+C: Partitioned columnstore | 4      | 7       | 2     | 100       | 182
+C: Partitioned columnstore | 4      | 7       | 3     | 100       | 182
+(189 rows)
+===== batch 1 finished in 271 ms

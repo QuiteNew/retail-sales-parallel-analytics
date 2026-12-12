@@ -1,0 +1,28 @@
+# Output of sql\07_consistency_transactions.sql  (server localhost, run 2026-12-12 16:08)
+
+===== batch 1 : 07_consistency_transactions.sql
+-- Changed database context to 'RetailSalesDW'.
+===== batch 1 finished in 0 ms
+
+===== batch 2 : DECLARE @before bigint = (SELECT COUNT_BIG(*) FROM dbo.FactSales_Partitioned);
+-- Transaction rolled back: The INSERT statement conflicted with the FOREIGN KEY constraint "FK_Part_Product". The conflict occurred in database "RetailSalesDW", table "dbo.DimProduct", column 'ProductKey'.
+
+RowsBefore | RowsAfter | ValidRowSurvived
+-----------+-----------+-----------------
+5000000    | 5000000   | 0
+(1 rows)
+===== batch 2 finished in 168 ms
+
+===== batch 3 : BEGIN TRANSACTION;
+
+SalesKey  | DateKey  | SalesAmount
+----------+----------+------------
+900000003 | 20250615 | 10.00
+(1 rows)
+===== batch 3 finished in 81 ms
+
+===== batch 4 : ALTER DATABASE RetailSalesDW SET ALLOW_SNAPSHOT_ISOLATION ON;
+===== batch 4 finished in 3 ms
+
+===== batch 5 : Run this and DO NOT run COMMIT/ROLLBACK yet.
+===== batch 5 finished in 0 ms

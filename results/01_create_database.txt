@@ -1,0 +1,54 @@
+# Output of sql\01_create_database.sql  (server localhost, run 2026-12-12 16:05)
+
+===== batch 1 : 01_create_database.sql
+-- Changed database context to 'master'.
+===== batch 1 finished in 3 ms
+
+===== batch 2 : IF DB_ID(N'RetailSalesDW') IS NOT NULL
+===== batch 2 finished in 27 ms
+
+===== batch 3 : CREATE DATABASE RetailSalesDW;
+===== batch 3 finished in 64 ms
+
+===== batch 4 : ALTER DATABASE RetailSalesDW SET RECOVERY SIMPLE;
+===== batch 4 finished in 1 ms
+
+===== batch 5 : Filegroups: one per year partition (data organisation / storage layout)
+===== batch 5 finished in 83 ms
+
+===== batch 6 : USE RetailSalesDW;
+-- Changed database context to 'RetailSalesDW'.
+===== batch 6 finished in 0 ms
+
+===== batch 7 : Dimension tables (small, not partitioned, replicated "everywhere" in a
+===== batch 7 finished in 4 ms
+
+===== batch 8 : Partitioning: RANGE RIGHT on DateKey (yyyymmdd), one partition per year
+===== batch 8 finished in 0 ms
+
+===== batch 9 : A) BASELINE - the "traditional" design: one rowstore table,
+===== batch 9 finished in 6 ms
+
+===== batch 10 : SELECT name AS FileGroupName FROM sys.filegroups ORDER BY data_space_id;
+
+FileGroupName
+---------------
+PRIMARY
+FG_Sales_2022
+FG_Sales_2023
+FG_Sales_2024
+FG_Sales_2025
+FG_Sales_Future
+(6 rows)
+
+TableName             | IndexType             | StoredOn
+----------------------+-----------------------+---------------
+DimCustomer           | CLUSTERED             | PRIMARY
+DimDate               | CLUSTERED             | PRIMARY
+DimProduct            | CLUSTERED             | PRIMARY
+DimStore              | CLUSTERED             | PRIMARY
+FactSales_Baseline    | CLUSTERED             | PRIMARY
+FactSales_Columnstore | CLUSTERED COLUMNSTORE | ps_SalesByYear
+FactSales_Partitioned | CLUSTERED             | ps_SalesByYear
+(7 rows)
+===== batch 10 finished in 54 ms
