@@ -1,2 +1,67 @@
-*.agdai
-**/MAlonzo/**
+# ===== SQL Server data and backups (large, regenerate or share another way) =====
+*.mdf
+*.ldf
+*.ndf
+*.bak
+*.trn
+*.bacpac
+*.dacpac
+
+# ===== Generated data (keep the generator script, not the output) =====
+data/generated/
+data/*.csv
+data/*.tsv
+data/*.txt
+*.csv.gz
+*.parquet
+# Keep a small sample file for reviewers
+!data/sample/
+!data/sample/*.csv
+
+# ===== SSMS / Visual Studio / Azure Data Studio =====
+.vs/
+*.suo
+*.user
+*.dbmdl
+*.jfm
+*.sln.docstates
+~$*
+*.ssmssqlproj.user
+*.sqlsuo
+.azuredatastudio/
+
+# ===== Python (data generator and benchmark scripts) =====
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.ipynb_checkpoints/
+.pytest_cache/
+
+# ===== Benchmark output and logs =====
+logs/
+*.log
+results/raw/
+
+# ===== Office temp and lock files =====
+~$*.docx
+~$*.pptx
+~$*.xlsx
+.~lock.*#
+
+# ===== Secrets and local config =====
+.env
+.env.*
+*.pem
+appsettings.Development.json
+connection.local.*
+
+# ===== OS and editor files =====
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.swp
+*.tmp
