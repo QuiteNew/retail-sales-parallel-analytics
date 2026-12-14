@@ -6,6 +6,8 @@
 *.trn
 *.bacpac
 *.dacpac
+backups/
+*.zip
 
 # ===== Generated data (keep the generator script, not the output) =====
 data/generated/
