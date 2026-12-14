@@ -1,112 +1,175 @@
 # Parallel Query Processing and Data Partitioning for Large-Scale Retail Sales Analytics
 
-Databases 2 group project, University American College Skopje (SCSIT), academic year 2026/2027.
-Technology: **Microsoft SQL Server** with **SQL Server Management Studio (SSMS)**.
-Status, remaining tasks and who does what: see [ROADMAP.md](ROADMAP.md).
-Course areas covered: Parallel Database Systems, Advanced Database Design and Data Modelling, Modern Data Storage and Processing Architectures (columnstore).
+This is our group project for [Databases 2](https://github.com/QuiteNew/mastering-sql-from-scratch/tree/main/Databases%202) at University American College Skopje (School of Computer Science and Information Technology), academic year 2026/2027. We built it on Microsoft SQL Server and used SQL Server Management Studio (SSMS) to work with it. The current status and the remaining tasks are in [ROADMAP.md](ROADMAP.md).
 
 ## What the project does
 
-A retail chain stores millions of sales transactions in a star schema. Management runs heavy analytical queries
-(revenue by month, by category and region, top products, top customers). We compare **three physical designs** of the
-same sales data and measure how **parallel query execution** (`MAXDOP` 1, 2, 4) and **table partitioning** change the
-running time of 7 analytical queries:
+A retail chain keeps millions of sales in a star schema, and management runs heavy reports on them: revenue by month, revenue by category and region, the best products and the best customers. We stored the same sales data in three physical designs and measured how parallel query execution (`MAXDOP` 1, 2 and 4) and table partitioning change the running time of seven analytical queries.
 
 | Design | Table | Storage | Partitioned |
 |---|---|---|---|
-| A: traditional baseline | `FactSales_Baseline` | rowstore, clustered on `SalesKey` | no |
-| B: partitioned rowstore | `FactSales_Partitioned` | rowstore, clustered on `(DateKey, SalesKey)` | yes, by year, 5 filegroups |
-| C: partitioned columnstore | `FactSales_Columnstore` | clustered columnstore | yes, by year, 5 filegroups |
+| A, traditional baseline | `FactSales_Baseline` | rowstore, clustered on `SalesKey` | no |
+| B, partitioned rowstore | `FactSales_Partitioned` | rowstore, clustered on `(DateKey, SalesKey)` | by year, 5 filegroups |
+| C, partitioned columnstore | `FactSales_Columnstore` | clustered columnstore | by year, 5 filegroups |
 
-Design A at `MAXDOP 1` is the "traditional DBMS" reference. The project also covers transactions and consistency
-(ACID, isolation levels, snapshot isolation), security (roles, dynamic data masking) and fault tolerance (backup, restore drill).
+Design A running on one worker is our reference for a traditional DBMS. Besides performance, the project covers transactions and consistency (ACID, isolation levels and snapshot isolation), security (roles and dynamic data masking) and fault tolerance (a verified backup and a restore drill).
 
-## Requirements checklist (course document)
+## The database schema
 
-| Mandatory requirement | Where |
-|---|---|
-| Model / architecture diagram | report section 2.2 (ER diagram and parallel architecture) |
-| Data organisation and storage | `sql/01_create_database.sql` (filegroups, star schema) |
-| Partitioning / fragmentation | `sql/01_create_database.sql` (partition function and scheme) |
-| Query processing example | `sql/04_benchmark_run.sql`, `sql/06_execution_plans.sql` |
-| Transaction / consistency model | `sql/07_consistency_transactions.sql` |
-| Scalability, performance, reliability | `sql/05_benchmark_results.sql`, `sql/08_security_recovery.sql` |
-| Comparison with a traditional DBMS | design A (baseline) versus B and C |
+Everything lives in one database, `RetailSalesDW`, built as a star schema: one fact table with a row for every product line sold, surrounded by four dimension tables that describe when, what, where and to whom it was sold. The scripts generate all of the data, so anyone can rebuild exactly the same database.
 
-## How to run (about 30-40 minutes in total)
+```mermaid
+erDiagram
+    DimDate ||--o{ FactSales : "DateKey"
+    DimProduct ||--o{ FactSales : "ProductKey"
+    DimStore ||--o{ FactSales : "StoreKey"
+    DimCustomer ||--o{ FactSales : "CustomerKey"
 
-Requirements: SQL Server 2016 SP1 or newer (Express, Developer or higher) and SSMS. Around 3 GB of free disk space.
+    FactSales {
+        bigint SalesKey
+        int DateKey FK
+        int ProductKey FK
+        int StoreKey FK
+        int CustomerKey FK
+        smallint Quantity
+        decimal UnitPrice
+        decimal DiscountPct
+        decimal SalesAmount
+        decimal CostAmount
+    }
+    DimDate {
+        int DateKey PK
+        date FullDate
+        smallint Year
+        tinyint Quarter
+        tinyint Month
+        nvarchar MonthName
+        tinyint DayOfMonth
+        tinyint DayOfWeek
+        bit IsWeekend
+    }
+    DimProduct {
+        int ProductKey PK
+        nvarchar ProductName
+        nvarchar Category
+        nvarchar Brand
+        decimal UnitPrice
+        decimal UnitCost
+    }
+    DimStore {
+        int StoreKey PK
+        nvarchar StoreName
+        nvarchar City
+        nvarchar Region
+        nvarchar StoreType
+    }
+    DimCustomer {
+        int CustomerKey PK
+        nvarchar FirstName
+        nvarchar LastName
+        nvarchar Email
+        nvarchar Segment
+        nvarchar Region
+    }
+```
 
-**One click (recommended):** double-click `run_all.cmd` in the repo root. It finds the local SQL Server instance
-(Windows login), runs the steps listed in `tools/run_config.txt` in order and writes everything they print into
-`results/` (one `.txt` per script, result grids as CSV in `results/csv/`), the actual execution plans of script 06
-into `plans/`, and the two-session isolation demo of script 07 (automated with two connections) into
-`results/07b_isolation_demo.txt`. Progress is in `results/run_status.txt`. To force an instance, write its name
-(for example `.\SQLEXPRESS`) into `tools/server.txt`.
+### Dimension tables
 
-**By hand in SSMS:** open each script, check that the connection is your local instance, and press **F5**.
-Run every script **in one go** unless the script says otherwise.
+`DimDate` has one row for every day from 1 January 2022 to 31 December 2025, 1,461 days in total. Its key is the date written as a number in the form yyyymmdd (20240615 is 15 June 2024), which keeps the key small and makes date ranges easy to read in a query. The table also stores the year, quarter, month, day of the week (1 is Monday) and whether the day falls on a weekend, so reports can group by any of them without date functions.
 
-| Step | Script | What it does | Time |
+`DimProduct` holds 2,000 products spread evenly over eight categories: Electronics, Clothing, Home & Garden, Grocery, Sports & Outdoors, Beauty, Toys & Games and Books & Media. Each product has a brand, a selling price based on its category and a cost between 45% and 80% of that price, which gives every sale a profit margin.
+
+`DimStore` has 50 stores in five regions (North, South, East, West and Central), and each one is a hypermarket, a supermarket or an express store.
+
+`DimCustomer` has 100,000 customers with a region and a segment. About 60% are regular customers, 20% premium, 12% students and 8% corporate. The names are made up and the e-mail addresses use example.com. The surname and e-mail columns are masked for analysts in script 08, because in a real shop they would be personal data.
+
+### The fact table
+
+Each fact row is one product line on a receipt. `SalesKey` identifies the row, and the four foreign keys point to the day, product, store and customer. `Quantity` is between 1 and 5 and is usually 1 or 2. `UnitPrice` is copied from the product at the time of sale, and `DiscountPct` is 0 for 60% of the sales and 5, 10, 15 or 20 for the rest. `SalesAmount` is quantity times price minus the discount, and `CostAmount` is quantity times the product's cost, so profit is simply `SalesAmount - CostAmount`. Sales are spread evenly over the four years, 1,250,000 rows per year and 5,000,000 in total. A few products sell far more than the rest, as in real shops.
+
+The same 5,000,000 rows are stored three times, in three tables with identical columns. Script 03 checks that all three hold the same row count and the same total revenue (810,149,468.59), so any difference in speed comes from how the data is stored, not from what is stored.
+
+| Table | Primary key and storage | Where the rows live | Size |
 |---|---|---|---|
-| 0 | `sql/00_check_environment.sql` | shows edition, version, cores | seconds |
-| 1 | `sql/01_create_database.sql` | database, filegroups, tables, partitioning | seconds |
-| 2 | `sql/02_generate_data.sql` | generates 5,000,000 sales rows and the dimensions | 1-4 min |
-| 3 | `sql/03_load_variants.sql` | copies data into designs B and C, foreign keys, statistics, verification grids | 1-3 min |
-| 4 | `sql/04_benchmark_run.sql` | runs the whole experiment, stores timings | 5-20 min |
-| 5 | `sql/05_benchmark_results.sql` | summary tables and speed-ups for the report | seconds |
-| 6 | `sql/06_execution_plans.sql` | execution plans for screenshots (run block by block, Ctrl+M on) | 5 min |
-| 7 | `sql/07_consistency_transactions.sql` | atomicity and isolation demos (needs 2 query windows) | 5 min |
-| 8 | `sql/08_security_recovery.sql` | roles, masking, full backup, verification | 2 min |
-| 9 | `sql/09_recovery_drill.sql` | optional: delete data, restore, compare. Run LAST | 3 min |
+| `FactSales_Baseline` (A) | clustered primary key on `SalesKey`, rows stored in key order | one filegroup, not partitioned | 329.6 MB |
+| `FactSales_Partitioned` (B) | clustered primary key on `(DateKey, SalesKey)`, rows stored in date order | one partition per year | 329.9 MB |
+| `FactSales_Columnstore` (C) | clustered columnstore index, each column stored and compressed separately | one partition per year | 69.6 MB |
 
-Rules for a clean experiment: close other heavy programs, plug the laptop in and use the high-performance power plan,
-do not enable "Include Actual Execution Plan" while running script 04, and do not run anything else in SSMS while it runs.
+All three fact tables have foreign keys to all four dimensions, twelve in total, so SQL Server rejects a sale that points to a product, store, customer or day that does not exist. Script 07 uses this to show that a failed transaction rolls back completely.
 
-## Expected behaviour (and what to explain in the report)
+### Partitioning
 
-* **Rowstore parallelism (A, B):** elapsed time should fall as `MAXDOP` rises while CPU time stays similar or grows;
-  scaling is sub-linear because of parallel overhead, memory bandwidth and the serial parts of a plan (final merge).
-* **Partitioning (B):** queries that filter on date (Q5, Q6) read only the matching partitions (partition elimination).
-  Note that design B is also clustered on the date, so its gain combines elimination and clustering.
-* **Columnstore (C):** usually the fastest design because of compression, reading only the needed columns and batch mode.
-  On **Express** edition batch mode is limited to one thread, so design C may not speed up with a higher `MAXDOP`.
-  Standard allows 2 threads, Developer/Enterprise no limit. Report what you measure and name the edition.
-* **SQL Server Express limits:** at most 4 cores, 1,410 MB buffer pool, 352 MB columnstore cache,
-  10 GB per database (SQL Server 2025 raised the database limit to 50 GB).
-  With 5 million rows the database uses roughly 1-1.5 GB, so it fits.
+Designs B and C are split by year with the partition function `pf_SalesByYear`, which uses `RANGE RIGHT` on `DateKey` with the boundaries 20230101, 20240101, 20250101 and 20260101. The partition scheme `ps_SalesByYear` places each partition in its own filegroup, from `FG_Sales_2022` to `FG_Sales_2025`, plus an empty `FG_Sales_Future` ready for 2026. Every year holds 1,250,000 rows. In production each filegroup could sit on its own disk, and old years could be made read-only and backed up once. When a query filters on the date, SQL Server reads only the partitions it needs: Q5 asks for 2024 and touches one partition out of four. The dimension tables are small and are not partitioned. In a cluster of several servers they would be copied to every node, while the fact table's partitions would be spread across the nodes.
 
-## Measured results (12 Dec 2026)
+### Other objects
 
-SQL Server 2025 Standard Developer Edition, AMD Ryzen 7 9700X (8 cores / 16 threads), 31 GB RAM, NVMe SSD. Full output in `results/`.
+Script 04 adds two small tables for the experiment. `BenchmarkQueries` stores the text of the seven queries, and `BenchmarkResults` stores every timed run with its design, `MAXDOP`, run number, elapsed time and CPU time. Script 08 adds two database roles: `AnalystRole` can only read, and `EtlRole` can read, write and see the masked columns. It also adds two test users without logins, `analyst_demo` and `etl_demo`, to show the difference.
 
-* Design A, mean of 7 queries: 1,098 ms at MAXDOP 1, 389 ms at MAXDOP 4 (speed-up 2.82; per query 2.55 to 3.82).
-* Partitioning: Q5 reads 1 of 4 partitions, logical reads 42,862 -> 10,800; Q6 155 -> 16 ms serially.
-* Columnstore: 69.6 MB vs 329.6 MB (4.7x smaller), 8 to 38 times faster than the serial baseline;
-  stops scaling at 2 workers because Standard edition limits batch mode to 2 threads.
+## Where each course requirement is covered
+
+| Requirement | Where |
+|---|---|
+| Model and architecture diagram | report, section 2.2 |
+| Data organisation and storage | `sql/01_create_database.sql` (filegroups, star schema) |
+| Partitioning and fragmentation | `sql/01_create_database.sql` (partition function and scheme) |
+| Query processing example | `sql/04_benchmark_run.sql`, `sql/06_execution_plans.sql` |
+| Transaction and consistency model | `sql/07_consistency_transactions.sql` |
+| Scalability, performance and reliability | `sql/05_benchmark_results.sql`, `sql/08_security_recovery.sql` |
+| Comparison with a traditional DBMS | design A against designs B and C |
+
+## How to run it
+
+You need SQL Server 2016 SP1 or newer (Express, Developer or a paid edition), SSMS and about 3 GB of free disk space. SSMS on its own is not enough, because it is only the client and the database engine is a separate install.
+
+The easiest way is to double-click `run_all.cmd` in the repository root. It finds the local SQL Server instance with your Windows login, runs the scripts listed in `tools/run_config.txt` in order and saves what each one prints into `results/`, with the result grids as CSV in `results/csv/`. It also saves the actual execution plans from script 06 into `plans/` and runs the two-session isolation test from script 07 by itself, writing it to `results/07b_isolation_demo.txt`. You can follow the progress in `results/run_status.txt`, and if you have more than one instance you can put the name of the one to use (for example `.\SQLEXPRESS`) in `tools/server.txt`. On our machine the whole run took about three minutes.
+
+You can also run the scripts by hand in SSMS. Open each one, check that it is connected to your local instance and press F5, running every script in one go unless its comments say otherwise.
+
+| Step | Script | What it does |
+|---|---|---|
+| 0 | `sql/00_check_environment.sql` | shows the edition, version and number of cores |
+| 1 | `sql/01_create_database.sql` | creates the database, filegroups, tables and partitioning |
+| 2 | `sql/02_generate_data.sql` | generates the dimensions and 5,000,000 sales rows |
+| 3 | `sql/03_load_variants.sql` | copies the data into designs B and C, adds foreign keys and statistics, checks the copies |
+| 4 | `sql/04_benchmark_run.sql` | runs the experiment and stores the timings |
+| 5 | `sql/05_benchmark_results.sql` | builds the result tables and speed-ups used in the report |
+| 6 | `sql/06_execution_plans.sql` | shows the execution plans (turn on Ctrl+M and run it block by block) |
+| 7 | `sql/07_consistency_transactions.sql` | atomicity and isolation tests (the isolation part needs two query windows) |
+| 8 | `sql/08_security_recovery.sql` | roles, masking, a full backup and its verification |
+| 9 | `sql/09_recovery_drill.sql` | deletes a month of data and restores it from the backup, so run it last |
+
+For clean timings, close other heavy programs, keep "Include Actual Execution Plan" off while script 04 runs and do nothing else in SSMS until it finishes.
+
+To make a backup for submission, double-click `backup_all.cmd`. It makes a full, compressed and verified backup of `RetailSalesDW`, writes restore instructions and zips both into `backups/RetailSalesDW_backup.zip`. The `backups/` folder is not committed because the file is too large for GitHub.
+
+## What we measured
+
+We ran everything on 12 December 2026 on SQL Server 2025 Standard Developer Edition with an AMD Ryzen 7 9700X (8 cores, 16 threads), 31 GB of RAM and an NVMe SSD. The full output of every script is in `results/`.
+
+On design A the average time of the seven queries fell from 1,098 ms on one worker to 389 ms on four, a speed-up of 2.82, with individual queries between 2.55 and 3.82. The speed-up stays below 4 because of the cost of exchanging rows between workers, the final merge that runs on one thread and memory bandwidth. Partitioning helped the date-filtered queries: Q5 read only the 2024 partition and needed 10,800 logical reads instead of 42,862, and Q6 dropped from 155 ms to 16 ms on one worker. Design B is also stored in date order, so its gain mixes partition elimination with clustering. The columnstore table takes 69.6 MB against 329.6 MB for design A and was 8 to 38 times faster than the baseline on one worker, but it stopped scaling at two workers because Standard edition limits batch mode to two threads.
 
 ## Troubleshooting
 
-* *Runner says "cannot connect" to every server*: SQL Server is not installed (SSMS is only the client) or its service is stopped.
-* *Not enough disk space / error 1105*: lower `@Rows` in `02_generate_data.sql` (for example 2000000) and re-run from script 01.
-* *Script 02 is slow*: use 2,000,000 rows; the conclusions stay the same.
-* *"Data already generated" error*: by design; re-run `01_create_database.sql` to reset everything.
-* *No speed-up at higher MAXDOP*: check script 00 (cores seen by SQL Server, edition) and that nothing else is running.
-* *Backup fails with access denied*: edit the `@dir` variable in script 08 to a folder the SQL Server service account can write to.
+If the runner says it cannot connect to any server, SQL Server is either not installed or its service is stopped. If you run out of disk space (error 1105) or script 02 is too slow, lower `@Rows` in `02_generate_data.sql` to 2,000,000 and start again from script 01; the conclusions stay the same. The "Data already generated" error is intentional, and running `01_create_database.sql` again resets everything. If higher `MAXDOP` values give no speed-up, check in script 00 how many cores SQL Server sees and which edition you have, and make sure nothing else is running. If the backup in script 08 fails with access denied, change the `@dir` variable to a folder the SQL Server service account can write to.
 
 ## Repository layout
 
 ```
 sql/          T-SQL scripts, run in numeric order
-tools/        run_benchmark.ps1 (runner used by run_all.cmd) and run_config.txt
-results/      output of every script, benchmark CSVs, test environment
+tools/        the runner, its step list and the backup script
+results/      output of every script, benchmark CSVs and the test environment
 plans/        saved execution plans (.sqlplan) from script 06
-screenshots/  screenshots used in the report and slides
-docs/         final report (.docx) and presentation (.pptx)
-data/sample/  small sample of the generated data (optional)
+screenshots/  figures used in the report and the slides
+docs/         the report (.docx) and the presentation (.pptx)
+data/sample/  room for a small sample of the generated data
 ```
 
-## Sources and academic integrity
+## Sources
 
-All data is synthetic. Sources are listed in the reference chapter of the report. Each team member's contribution
-is described in the report (chapter "Division of Responsibilities") and is visible in the git history.
+All data in the project is synthetic. The sources we used are listed in the references chapter of the report, and each member's part of the work is described in its "Division of Responsibilities" chapter.
+
+## Team
+
+- Ivo Sardzsoski Teovski ([IvoT7](https://github.com/IvoT7))
+- Dimitar Petrov ([DimitarPetrovII](https://github.com/DimitarPetrovII))
+- Konstantin Pandilovski ([QuiteNew](https://github.com/QuiteNew))
